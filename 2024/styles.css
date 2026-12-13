@@ -197,6 +197,10 @@ footer {
   /* 鼠标悬停或聚焦时添加下划线，可选 */
 }
 
+main section[id] {
+  scroll-margin-top: calc(var(--nav-height, 3.75rem) + 0.65rem);
+}
+
 .demo-preview {
   display: block;
   color: #0056a3;
@@ -204,6 +208,7 @@ footer {
 }
 
 .demo-preview span, .demo-original { font-size: 0.9rem; }
+.demo-status { margin: 0; color: var(--ink-muted); font-size: 0.9rem; }
 
 .demo-player {
   width: min(58rem, 92vw);

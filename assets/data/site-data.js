@@ -97,7 +97,7 @@ window.SITE_DATA = {
         {
           icon: "fa-solid fa-circle-play",
           label: "Demo",
-          href: "2024/index.html",
+          href: "2024/index.html#curvature-shaping",
         },
       ],
     },
@@ -123,7 +123,7 @@ window.SITE_DATA = {
         {
           icon: "fa-solid fa-circle-play",
           label: "Demo",
-          href: "2024/index.html",
+          href: "2024/index.html#beam-on-cart",
         },
       ],
     },
@@ -148,12 +148,6 @@ window.SITE_DATA = {
       title: "Magneto-elastic Geometrically Exact Beam Control.",
       summary:
         "Developing a closed-loop static control framework for magneto-elastic beam systems with geometric consistency.",
-      links: [
-        {
-          label: "Details",
-          href: "ongoing/index.html",
-        },
-      ],
     },
     {
       id: "hamel-field-marl",

@@ -3,27 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Benliang Wang | Personal Homepage</title>
+    <title>Benliang Wang</title>
     <meta
       name="description"
-      content="Benliang Wang's personal homepage: selected research, ongoing research, projects, and notes."
+      content="I am a PhD student at Beijing Institute of Technology. I study structure-preserving integrators, geometric control, and flexible multibody dynamics."
     />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://5imcs.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Benliang Wang" />
-    <meta property="og:title" content="Benliang Wang | Personal Homepage" />
+    <meta property="og:title" content="Benliang Wang" />
     <meta
       property="og:description"
-      content="Selected research, ongoing research, projects, and notes."
+      content="I am a PhD student at Beijing Institute of Technology. I study structure-preserving integrators, geometric control, and flexible multibody dynamics."
     />
     <meta property="og:url" content="https://5imcs.com/" />
     <meta property="og:image" content="https://5imcs.com/assets/photo/logo.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Benliang Wang | Personal Homepage" />
+    <meta name="twitter:title" content="Benliang Wang" />
     <meta
       name="twitter:description"
-      content="Selected research, ongoing research, projects, and notes."
+      content="I am a PhD student at Beijing Institute of Technology. I study structure-preserving integrators, geometric control, and flexible multibody dynamics."
     />
     <meta name="twitter:image" content="https://5imcs.com/assets/photo/logo.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -40,11 +40,11 @@
     <link rel="icon" type="image/png" sizes="16x16" href="assets/photo/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="assets/photo/apple-touch-icon.png" />
     <link rel="shortcut icon" href="assets/photo/favicon-32x32.png" />
-    <link rel="stylesheet" href="styles.css?v=3" />
+    <link rel="stylesheet" href="styles.css?v=4" />
   </head>
   <body>
     <div class="page-shell">
-      <nav class="site-nav" data-site-nav data-nav-context="home"></nav>
+      <nav class="site-nav" data-site-nav data-nav-context="home" aria-label="Page sections"></nav>
 
       <header class="hero reveal" id="about">
         <div class="hero-layout">
@@ -98,17 +98,19 @@
                 <span class="social-text">ResearchGate</span>
                 <span class="social-icon"><i class="fa-brands fa-researchgate"></i></span>
               </a>
-              <button
-                class="social-link social-link-button"
-                type="button"
-                title="WeChat (Click to copy ID: Benliang_Wang)"
-                aria-label="WeChat (Click to copy ID: Benliang_Wang)"
-                data-copy-text="Benliang_Wang"
-                data-copy-success="WeChat ID copied"
-              >
-                <span class="social-text">WeChat</span>
-                <span class="social-icon"><i class="fa-brands fa-weixin"></i></span>
-              </button>
+              <div class="copy-contact">
+                <button
+                  class="social-link social-link-button"
+                  type="button"
+                  title="Copy WeChat ID"
+                  aria-label="WeChat: copy ID"
+                  hidden
+                >
+                  <span class="social-text">WeChat</span>
+                  <span class="social-icon" aria-hidden="true"><i class="fa-brands fa-weixin"></i></span>
+                </button>
+                <span class="copy-status" role="status" aria-atomic="true">WeChat: <strong>Benliang_Wang</strong></span>
+              </div>
               <a
                 class="social-link"
                 href="https://www.feishu.cn/invitation/page/add_contact/?token=a4dpc62b-ad6e-47f5-9462-6770b7c68673&amp;unique_id=Ku7eiJQ-TCrhT6vNNTxs8Q=="
@@ -163,7 +165,7 @@
           <h2>Ongoing Research</h2>
           <a class="section-link" href="ongoing/">More</a>
         </div>
-        <ul class="outline-list" data-ongoing-list data-base="" data-limit="3" data-show-links="true"></ul>
+        <ul class="outline-list" data-ongoing-list data-base="" data-limit="3"></ul>
       </section>
 
       <section class="section reveal" id="projects">
@@ -215,6 +217,7 @@
     <script src="assets/data/site-data.js" defer></script>
     <script src="notes/notes-index.js" defer></script>
     <script src="site-render.js" defer></script>
-    <script src="site.js" defer></script>
+    <script src="assets/js/copy.js" defer></script>
+    <script src="site.js?v=4" defer></script>
   </body>
 </html>

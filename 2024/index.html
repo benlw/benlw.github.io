@@ -58,7 +58,7 @@
     </header>
 
     <main>
-      <section>
+      <section id="curvature-shaping">
         <h2>Curvature Shaping Control</h2>
         <!-- <p>Visualization.</p> -->
         <table>
@@ -105,7 +105,7 @@
           <tr>
             <td class="image-container">
               <a class="demo-preview" href="control_gains_24.mp4" data-original="control_gains_24.gif">
-                <img src="control_gains_24_poster.webp" alt="Motion of the controlled cart-pendulum in a curvature well" style="width: 54%" loading="lazy" />
+                <img src="control_gains_24_poster.webp" width="560" height="716" alt="Motion of the controlled cart-pendulum in a curvature well" style="width: 54%" loading="lazy" />
                 <span>Play simulation</span>
               </a>
             </td>
@@ -126,7 +126,7 @@
           <tr>
             <td class="image-container">
               <a class="demo-preview" href="curvature_vs_control_gains.mp4" data-original="curvature_vs_control_gains.gif">
-                <img src="curvature_vs_control_gains_op.webp" alt="Curvature wells at different control gains" style="width: 70%" loading="lazy" />
+                <img src="curvature_vs_control_gains_op.webp" width="960" height="860" alt="Curvature wells at different control gains" style="width: 70%" loading="lazy" />
                 <span>Play simulation</span>
               </a>
             </td>
@@ -145,13 +145,13 @@
         </table>
       </section>
 
-      <section>
+      <section id="beam-on-cart">
         <h2>Stabilization of a Geometrically Exact Beam Hinged on a Cart</h2>
         <table>
           <tr>
             <td class="image-container">
               <a class="demo-preview" href="geb_hinged_on_cart_under_gravity.mp4" data-original="geb_hinged_on_cart_under_gravity.gif">
-                <img src="geb_hinged_on_cart_under_gravity_op.webp" alt="Free motion of the hinged beam under gravity" style="width: 80%" loading="lazy" />
+                <img src="geb_hinged_on_cart_under_gravity_op.webp" width="1286" height="1339" alt="Free motion of the hinged beam under gravity" style="width: 80%" loading="lazy" />
                 <span>Play simulation</span>
               </a>
             </td>
@@ -171,7 +171,7 @@
           <tr>
             <td class="image-container">
               <a class="demo-preview" href="geb_hinged_on_cart.mp4" data-original="geb_hinged_on_cart.gif">
-                <img src="geb_hinged_on_cart_op.webp" alt="Stabilization of the hinged beam on a moving cart" style="width: 80%" loading="lazy" />
+                <img src="geb_hinged_on_cart_op.webp" width="1286" height="1327" alt="Stabilization of the hinged beam on a moving cart" style="width: 80%" loading="lazy" />
                 <span>Play simulation</span>
               </a>
             </td>
@@ -196,7 +196,7 @@
           <form method="dialog"><button autofocus>Close</button></form>
         </div>
         <video controls playsinline loop preload="none" aria-labelledby="demo-title"></video>
-        <p role="status" hidden>This browser could not play the video.</p>
+        <p class="demo-status" role="status"></p>
         <a class="demo-original">View the original GIF</a>
       </dialog>
       <div class="comment-wrapper">

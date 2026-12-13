@@ -67,6 +67,20 @@
       navNode.innerHTML = `<div class="nav-links">${links
         .map((link) => `<a href="${escapeHtml(link.href)}">${escapeHtml(link.label)}</a>`)
         .join("")}</div>`;
+
+      // The sticky bar can wrap after a font or viewport change.
+      function measureNav() {
+        document.documentElement.style.setProperty("--nav-height", `${navNode.offsetHeight}px`);
+      }
+      measureNav();
+      if ("ResizeObserver" in window) new ResizeObserver(measureNav).observe(navNode);
+
+      if (context !== "home") {
+        const page = location.pathname.replace(/index\.html$/, "");
+        for (const link of navNode.querySelectorAll("a")) {
+          if (link.pathname === page) link.setAttribute("aria-current", "page");
+        }
+      }
     });
   }
 
@@ -138,7 +152,6 @@
     document.querySelectorAll("[data-ongoing-list]").forEach((node) => {
       const base = node.dataset.base || "";
       const limitRaw = node.dataset.limit;
-      const showLinks = node.dataset.showLinks !== "false";
       const limit = limitRaw ? Number(limitRaw) : ongoingResearch.length;
       const items = Number.isFinite(limit)
         ? ongoingResearch.slice(0, limit)
@@ -147,24 +160,11 @@
       node.innerHTML = items
         .map((item) => {
           const idAttr = item.id ? ` id="${escapeHtml(item.id)}"` : "";
-          const actionsHtml = showLinks ? renderActions(item.actions, base) : "";
-          const linksHtml =
-            showLinks && Array.isArray(item.links)
-              ? item.links
-                  .filter((link) => link.href !== node.dataset.omitHref)
-                  .map((link) => {
-                    const href = withBase(link.href, base);
-                    const icon = link.icon
-                      ? `<i class="${escapeHtml(link.icon)}"></i> `
-                      : "";
-                    return ` <a href="${escapeHtml(href)}"${linkAttrs(href)}>${icon}${escapeHtml(link.label)}</a>`;
-                  })
-                  .join("")
-              : "";
+          const actionsHtml = renderActions(item.actions, base);
 
           return `<li${idAttr}><span class="outline-title">${escapeHtml(
             item.title
-          )}</span>${actionsHtml} ${escapeHtml(item.summary)}${linksHtml}</li>`;
+          )}</span>${actionsHtml} ${escapeHtml(item.summary)}</li>`;
         })
         .join("");
     });
