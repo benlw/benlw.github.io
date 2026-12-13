@@ -9,7 +9,7 @@
     <meta name="note-pinned" content="0" />
     <meta name="note-pin-order" content="" />
     <meta name="author" content="Benliang_W" />
-    <meta name="description" content="A staggered Hamel field integrator for geometrically exact shells, with numerical examples and parallel scaling results." />
+    <meta name="description" content="A parallel Hamel field integrator for geometrically exact shells, illustrated by a double pendulum, shell buckling and four-thread performance tests." />
     <link rel="icon" href="../assets/photo/favicon-32x32.png" />
     <link rel="canonical" href="https://5imcs.com/notes/2026-11-24-hamel-shell-dynamics.html" />
     <link rel="stylesheet" href="../assets/math.css" />
@@ -191,38 +191,45 @@
       figure { margin: 0.8rem 0; }
       figure img {
         display: block;
+        width: auto;
         max-width: 100%;
         height: auto;
         margin-inline: auto;
       }
       .method img { width: 30rem; }
-      .case:not(.strip) img { max-height: 25rem; object-fit: contain; }
+      .case:not(.strip) figure > img { max-height: 25rem; }
       figcaption { margin-top: 0.4rem; color: #50616f; font-size: 0.9rem; }
+      figcaption a { color: #1b5e7a; }
       .update { padding-left: 1.4rem; }
       .update li + li { margin-top: 0.35rem; }
       .plots {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.75rem;
+        align-items: center;
       }
-      @media (max-width: 640px) {
-        .plots { grid-template-columns: minmax(0, 1fr); }
+      .pendulum .plots { grid-template-columns: 35% 65%; }
+      @media screen and (max-width: 680px) {
+        .plots, .pendulum .plots {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 0.75rem;
+        }
+        .pendulum .plots img:first-child { max-width: min(100%, 14rem); }
       }
       @page { size: A3 portrait; margin: 10mm 12mm; }
       @media print {
         body { padding: 0; background: white; font: 11pt/1.3 Georgia, serif; }
-        body.has-reading-sidebar main, main { display: block; border: 0; padding: 0; max-width: none; }
+        html body.has-reading-sidebar main, main { display: block; border: 0; padding: 0; max-width: none; }
         .top-links, .reading-progress, .reading-map, .related-notes, .comment-wrapper, .meta { display: none; }
         article h1 { font-size: 23pt; margin-bottom: 2mm; }
-        article h2 { margin: 3mm 0 2mm; font-size: 16pt; }
+        article h2 { margin: 2mm 0 1mm; font-size: 16pt; }
         article h3 { margin: 2mm 0; font-size: 12pt; }
         .authors { margin: 0 0 3mm; }
-        .method-layout, .gallery, .plots { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 6mm; }
-        .strip { grid-column: 1 / -1; }
+        .method-layout, .gallery, .performance figure { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 6mm; }
+        .update, .abstract { margin: 0; }
         figure { break-inside: avoid; margin: 1mm 0; }
-        .method img, .plots img { max-height: 46mm; }
-        .strip img { max-height: 48mm; }
-        .case:not(.strip) img { max-height: 58mm; }
+        .method img { width: auto; max-height: 46mm; }
+        .strip img, .case:not(.strip) figure > img { max-height: 52mm; }
+        .performance figure { grid-template-columns: 2fr 1fr; align-items: center; }
         figcaption { margin-top: 1mm; font-size: 10pt; }
       }
     </style>
@@ -248,14 +255,14 @@
       </section>
       <article data-reading-content>
         <h1>A parallel staggered Hamel field integrator for geometrically exact shell dynamics</h1>
-        <p class="meta"><time datetime="2026-11-24">2026-11-24</time> · #hamel-integrator #shell-dynamics #parallel-computing #numerical-methods</p>
+        <p class="meta"><time datetime="2026-11-24">2026-11-24</time> · Updated <time datetime="2026-12-13">2026-12-13</time> · #hamel-integrator #shell-dynamics #parallel-computing #numerical-methods</p>
         <p class="authors">
           Zhipeng An, <a href="https://www.researchgate.net/profile/Benliang-Wang-3" target="_blank" rel="noopener noreferrer">Benliang Wang</a>,
           <a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=szJq95oAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" target="_blank" rel="noopener noreferrer">Donghua Shi</a> and Bin Huang
         </p>
         <section aria-labelledby="abstract" class="abstract-section">
           <h2 id="abstract">Abstract</h2>
-          <p class="abstract">We derive a staggered time integrator for geometrically exact shells from the Hamilton–d’Alembert principle in Hamel’s field formalism. The method couples nodal motion to strain along the mesh edges and preserves closure around initially compatible cells. For smooth solutions on a fixed spatial mesh, consistent initialization gives second-order accuracy in time.</p>
+          <p class="abstract">We derive a staggered Hamel field integrator for geometrically exact shells from a discrete action on \(\mathrm{SE}(3)\). The strains at the current time level determine the internal forces, so we can solve for the half-step velocities independently at each unconstrained node. Exact group transport then updates the relative frames along the edges and preserves closure around initially compatible cells. For smooth unconstrained motion on a fixed mesh, consistent initialization gives second-order accuracy in configuration and synchronized body momentum.</p>
         </section>
         <section aria-labelledby="method" class="method">
           <h2 id="method">One staggered time step</h2>
@@ -291,6 +298,20 @@
                 <figcaption>Loading ends at \(t=1\). The cylinder continues to rotate and flex in free motion. Color shows deformation magnitude normalized by the radius.</figcaption>
               </figure>
             </section>
+            <section aria-labelledby="double-pendulum" class="case pendulum">
+              <h3 id="double-pendulum">A double pendulum formed by two cylindrical shells</h3>
+              <figure>
+                <div class="plots">
+                  <img alt="Two semicylindrical shells curve in opposite directions. The upper shell is supported along AB and hinged to the lower shell along CD. F marks a free corner of the lower shell." height="792" src="media/2026-11-24-hamel-shell-dynamics/pendulum-configuration.png" width="708"/>
+                  <img alt="Vertical displacement at F over 1.5 seconds. The Hamel curve closely follows the dashed CB curve and ANCF markers through the first swing and the subsequent oscillations." height="792" src="media/2026-11-24-hamel-shell-dynamics/pendulum-displacement.png" width="1323"/>
+                </div>
+                <figcaption>
+                  We release the two semicylindrical shells from rest under gravity. The hinge \(CD\) prevents slip but allows relative rotation.
+                  At \(t=0.675\,\mathrm{s}\), the vertical displacement at the free corner \(F\) reaches its minimum of \(-1.580\,\mathrm{m}\).
+                  Over 1.5 s, the root-mean-square difference, normalized by the peak magnitude of each reference curve, is 1.02% for <a href="https://doi.org/10.6052/0459-1879-21-584" target="_blank" rel="noopener noreferrer">Zhang et al. (CB)</a> and 0.48% for <a href="https://doi.org/10.1007/s11071-012-0582-0" target="_blank" rel="noopener noreferrer">Liu et al. (ANCF)</a>.
+                </figcaption>
+              </figure>
+            </section>
             <section aria-labelledby="cup" class="case">
               <h3 id="cup">Buckling and rebound of an open spherical shell</h3>
               <figure>
@@ -302,12 +323,16 @@
         </section>
         <section aria-labelledby="performance" class="performance">
           <h2 id="performance">Parallel performance on a curved panel</h2>
-          <figure class="scaling">
+          <figure>
             <div class="plots">
-              <img alt="Strong scaling. At 16,641 nodes, four threads give a 2.15-fold speedup over one thread." height="781" src="media/2026-11-24-hamel-shell-dynamics/strong-scaling.png" width="807"/>
-              <img alt="Weak scaling. One, two and four threads take normalized wall times of 1.00, 1.46 and 1.95 as the mesh size grows." height="781" src="media/2026-11-24-hamel-shell-dynamics/weak-scaling.png" width="816"/>
+              <img alt="Four threads are slower than both single-thread baselines at 81 nodes but faster at 1,089, 4,225 and 16,641 nodes." height="821" src="media/2026-11-24-hamel-shell-dynamics/four-thread-speedup.png" width="1166"/>
+              <img alt="On the 16,641-node mesh, four threads reduce the time for element forces, nodal assembly, nodal updates and edge transport. Element forces take the most time on both thread counts." height="821" src="media/2026-11-24-hamel-shell-dynamics/update-stage-times.png" width="1167"/>
             </div>
-            <figcaption>On the 16,641-node mesh, 256 steps of the same update kernel took 10.29 s on one thread and 4.79 s on four, a 2.15-fold speedup. Timings are medians of five runs on a four-core Intel Core i5-8259U. Bars show the range across runs.</figcaption>
+            <figcaption>
+              On the 16,641-node mesh, 256 steps took 4.79 s on four threads. This gives a 2.15-fold speedup over the same kernel on one thread (10.29 s) and a 1.59-fold speedup over the original serial code (7.64 s).
+              The largest saving came from evaluating the element forces: the time fell from 6.10 s to 2.57 s.
+              Timings are medians of five runs on a four-core Intel Core i5-8259U.
+            </figcaption>
           </figure>
         </section>
       </article>
