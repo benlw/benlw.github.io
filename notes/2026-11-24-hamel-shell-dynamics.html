@@ -189,15 +189,16 @@
       article h3 { font-size: 1.04rem; margin: 1.1rem 0 0.5rem; }
       .authors { margin: 0.4rem 0 1rem; }
       figure { margin: 0.8rem 0; }
+      figure picture { display: block; min-width: 0; }
       figure img {
         display: block;
-        width: auto;
         max-width: 100%;
         height: auto;
+        object-fit: contain;
         margin-inline: auto;
       }
       .method img { width: 30rem; }
-      .case:not(.strip) figure > img { max-height: 25rem; }
+      .case:not(.strip) figure > picture img { max-height: 25rem; }
       figcaption { margin-top: 0.4rem; color: #50616f; font-size: 0.9rem; }
       figcaption a { color: #1b5e7a; }
       .update { padding-left: 1.4rem; }
@@ -213,7 +214,7 @@
           grid-template-columns: minmax(0, 1fr);
           gap: 0.75rem;
         }
-        .pendulum .plots img:first-child { max-width: min(100%, 14rem); }
+        .pendulum .plots picture:first-child img { max-width: min(100%, 14rem); }
       }
       @page { size: A3 portrait; margin: 10mm 12mm; }
       @media print {
@@ -228,7 +229,7 @@
         .update, .abstract { margin: 0; }
         figure { break-inside: avoid; margin: 1mm 0; }
         .method img { width: auto; max-height: 46mm; }
-        .strip img, .case:not(.strip) figure > img { max-height: 52mm; }
+        .strip img, .case:not(.strip) figure > picture img { width: auto; max-height: 52mm; }
         .performance figure { grid-template-columns: 2fr 1fr; align-items: center; }
         figcaption { margin-top: 1mm; font-size: 10pt; }
       }
@@ -268,7 +269,10 @@
           <h2 id="method">One staggered time step</h2>
           <div class="method-layout">
             <figure>
-              <img alt="Two spatial mesh layers joined by dashed time lines. Orange diamonds locate the half-step velocities. The shaded face follows one spatial edge between the two layers." height="726" src="media/2026-11-24-hamel-shell-dynamics/staggered-update.png" width="1142"/>
+              <picture>
+                <source type="image/webp" srcset="media/2026-11-24-hamel-shell-dynamics/staggered-update.webp" />
+                <img alt="Two spatial mesh layers joined by dashed time lines. Orange diamonds locate the half-step velocities. The shaded face follows one spatial edge between the two layers." height="726" fetchpriority="high" src="media/2026-11-24-hamel-shell-dynamics/staggered-update.png" width="1142" />
+              </picture>
               <figcaption>The diamonds mark half-step velocities. The shaded face follows one edge from time level \(n\) to \(n+1\).</figcaption>
             </figure>
             <ol class="update">
@@ -283,18 +287,25 @@
         </section>
         <section aria-labelledby="results" class="results">
           <h2 id="results">Numerical results</h2>
+          <!-- Keep figures available for printing before scroll, but prioritize the method diagram. -->
           <div class="gallery">
             <section aria-labelledby="strip" class="case strip">
               <h3 id="strip">Rolling a cantilever strip into a circle</h3>
               <figure>
-                <img alt="Oblique views of the strip at 35% and 70% of the full end moment, followed by its nearly circular profile at full load, viewed along the width." height="829" src="media/2026-11-24-hamel-shell-dynamics/cantilever-strip.png" width="1743"/>
+                <picture>
+                  <source type="image/webp" srcset="media/2026-11-24-hamel-shell-dynamics/cantilever-strip.webp" />
+                  <img alt="Oblique views of the strip at 35% and 70% of the full end moment, followed by its nearly circular profile at full load, viewed along the width." height="829" fetchpriority="low" decoding="async" src="media/2026-11-24-hamel-shell-dynamics/cantilever-strip.png" width="1743" />
+                </picture>
                 <figcaption>At an end moment of \(\frac{2\pi EI}{L}\), the analytical centerline makes one full turn. The final panel shows the computed profile in the bending plane, at the same scale as the two oblique views. The tip-to-clamp distance is 0.046% of the initial length \(L\).</figcaption>
               </figure>
             </section>
             <section aria-labelledby="tumbling" class="case">
               <h3 id="tumbling">Tumbling cylinder</h3>
               <figure>
-                <img alt="The rotating cylinder at six successive times from zero to five, shown about its moving center." height="790" src="media/2026-11-24-hamel-shell-dynamics/tumbling-cylinder.png" width="693"/>
+                <picture>
+                  <source type="image/webp" srcset="media/2026-11-24-hamel-shell-dynamics/tumbling-cylinder.webp" />
+                  <img alt="The rotating cylinder at six successive times from zero to five, shown about its moving center." height="790" fetchpriority="low" decoding="async" src="media/2026-11-24-hamel-shell-dynamics/tumbling-cylinder.png" width="693" />
+                </picture>
                 <figcaption>Loading ends at \(t=1\). The cylinder continues to rotate and flex in free motion. Color shows deformation magnitude normalized by the radius.</figcaption>
               </figure>
             </section>
@@ -302,8 +313,14 @@
               <h3 id="double-pendulum">A double pendulum formed by two cylindrical shells</h3>
               <figure>
                 <div class="plots">
-                  <img alt="Two semicylindrical shells curve in opposite directions. The upper shell is supported along AB and hinged to the lower shell along CD. F marks a free corner of the lower shell." height="792" src="media/2026-11-24-hamel-shell-dynamics/pendulum-configuration.png" width="708"/>
-                  <img alt="Vertical displacement at F over 1.5 seconds. The Hamel curve closely follows the dashed CB curve and ANCF markers through the first swing and the subsequent oscillations." height="792" src="media/2026-11-24-hamel-shell-dynamics/pendulum-displacement.png" width="1323"/>
+                  <picture>
+                    <source type="image/webp" srcset="media/2026-11-24-hamel-shell-dynamics/pendulum-configuration.webp" />
+                    <img alt="Two semicylindrical shells curve in opposite directions. The upper shell is supported along AB and hinged to the lower shell along CD. F marks a free corner of the lower shell." height="792" fetchpriority="low" decoding="async" src="media/2026-11-24-hamel-shell-dynamics/pendulum-configuration.png" width="708" />
+                  </picture>
+                  <picture>
+                    <source type="image/webp" srcset="media/2026-11-24-hamel-shell-dynamics/pendulum-displacement.webp" />
+                    <img alt="Vertical displacement at F over 1.5 seconds. The Hamel curve closely follows the dashed CB curve and ANCF markers through the first swing and the subsequent oscillations." height="792" fetchpriority="low" decoding="async" src="media/2026-11-24-hamel-shell-dynamics/pendulum-displacement.png" width="1323" />
+                  </picture>
                 </div>
                 <figcaption>
                   We release the two semicylindrical shells from rest under gravity. The hinge \(CD\) prevents slip but allows relative rotation.
@@ -315,7 +332,10 @@
             <section aria-labelledby="cup" class="case">
               <h3 id="cup">Buckling and rebound of an open spherical shell</h3>
               <figure>
-                <img alt="Four configurations at times 0, 2.5, 3.5 and 8.5 show the open shell buckling and rebounding under rim loads." height="988" src="media/2026-11-24-hamel-shell-dynamics/open-spherical-shell.png" width="1320"/>
+                <picture>
+                  <source type="image/webp" srcset="media/2026-11-24-hamel-shell-dynamics/open-spherical-shell.webp" />
+                  <img alt="Four configurations at times 0, 2.5, 3.5 and 8.5 show the open shell buckling and rebounding under rim loads." height="988" fetchpriority="low" decoding="async" src="media/2026-11-24-hamel-shell-dynamics/open-spherical-shell.png" width="1320" />
+                </picture>
                 <figcaption>Brank, Korelc and Ibrahimbegović studied this shell under 32 downward rim loads in Example 2 (<em>Computers &amp; Structures</em>, 2003). At point \(A\), the Hamel vertical displacement history over \(0 \le t \le 10\) differs by 0.64% in the relative \(L^2\) norm from our independent implementation of their energy-conserving finite element scheme (ANS–EC).</figcaption>
               </figure>
             </section>
@@ -325,8 +345,14 @@
           <h2 id="performance">Parallel performance on a curved panel</h2>
           <figure>
             <div class="plots">
-              <img alt="Four threads are slower than both single-thread baselines at 81 nodes but faster at 1,089, 4,225 and 16,641 nodes." height="821" src="media/2026-11-24-hamel-shell-dynamics/four-thread-speedup.png" width="1166"/>
-              <img alt="On the 16,641-node mesh, four threads reduce the time for element forces, nodal assembly, nodal updates and edge transport. Element forces take the most time on both thread counts." height="821" src="media/2026-11-24-hamel-shell-dynamics/update-stage-times.png" width="1167"/>
+              <picture>
+                <source type="image/webp" srcset="media/2026-11-24-hamel-shell-dynamics/four-thread-speedup.webp" />
+                <img alt="Four threads are slower than both single-thread baselines at 81 nodes but faster at 1,089, 4,225 and 16,641 nodes." height="821" fetchpriority="low" decoding="async" src="media/2026-11-24-hamel-shell-dynamics/four-thread-speedup.png" width="1166" />
+              </picture>
+              <picture>
+                <source type="image/webp" srcset="media/2026-11-24-hamel-shell-dynamics/update-stage-times.webp" />
+                <img alt="On the 16,641-node mesh, four threads reduce the time for element forces, nodal assembly, nodal updates and edge transport. Element forces take the most time on both thread counts." height="821" fetchpriority="low" decoding="async" src="media/2026-11-24-hamel-shell-dynamics/update-stage-times.png" width="1167" />
+              </picture>
             </div>
             <figcaption>
               On the 16,641-node mesh, 256 steps took 4.79 s on four threads. This gives a 2.15-fold speedup over the same kernel on one thread (10.29 s) and a 1.59-fold speedup over the original serial code (7.64 s).
