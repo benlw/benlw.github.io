@@ -82,42 +82,104 @@ main mjx-container[jax="CHTML"] { font-size: 100% !important; }
 
 #beam-on-cart .simulations { --plot-height: clamp(16rem, 36vw, 21rem); }
 
-figure { margin: 0; min-width: 0; }
-
-.demo-preview {
-  display: grid;
-  justify-items: center;
-  gap: 0.6rem;
-  color: var(--brand);
-  text-decoration: none;
+.simulations figure {
+  position: relative;
+  margin: 0;
+  min-width: 0;
 }
 
-.demo-preview img {
+.demo-stage {
+  position: relative;
+  height: var(--plot-height);
+}
+
+.demo-stage img, .demo-stage video {
   display: block;
   width: 100%;
-  height: var(--plot-height);
+  height: 100%;
   object-fit: contain;
 }
 
-.demo-preview span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.3rem 0.75rem;
-  border: 1px solid #c9dce4;
-  border-radius: 1rem;
-  background: #f6fafb;
-  font-size: 0.82rem;
-  font-weight: 600;
+.demo-stage .motion {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
 }
 
-.demo-preview span::before {
+.demo-stage.is-playing > img:first-child { opacity: 0; }
+.demo-stage.is-playing .motion { opacity: 1; }
+
+.demo-tools {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 0.6rem;
+  font-size: 0.82rem;
+}
+
+.demo-tools a {
+  color: var(--ink-muted);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-color: #b8cbd2;
+  padding-block: 0.32rem;
+}
+
+.demo-tools a:hover { color: var(--brand); text-decoration-color: currentColor; }
+
+.demo-toggle {
+  font: inherit;
+  font-weight: 600;
+  color: var(--brand);
+  min-width: 9rem;
+  min-height: 2.1rem;
+  padding: 0.32rem 0.65rem;
+  border: 1px solid #c9dce4;
+  border-radius: 1.2rem;
+  background: #f6fafb;
+  cursor: pointer;
+}
+
+/* The same control covers the plot without adding a second keyboard stop. */
+.demo-toggle::after {
   content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--plot-height);
+}
+
+.demo-toggle::before {
+  content: "";
+  display: inline-block;
+  margin-right: 0.45rem;
   border-block: 0.34em solid transparent;
   border-left: 0.54em solid currentColor;
 }
 
-.demo-preview:is(:hover, :focus-visible) span {
+.demo-toggle[data-state="playing"]::before {
+  width: 0.65em;
+  height: 0.65em;
+  border: 0;
+  background: currentColor;
+}
+
+.demo-toggle[data-state="loading"]::before {
+  width: 0.65em;
+  height: 0.65em;
+  border: 0.12em solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  vertical-align: -0.08em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .demo-toggle[data-state="loading"]::before { animation: spin 0.8s linear infinite; }
+}
+
+@keyframes spin { to { transform: rotate(1turn); } }
+
+.demo-toggle:is(:hover, :focus-visible) {
   border-color: #5085a0;
   background: #eaf4f7;
 }
@@ -130,6 +192,19 @@ figcaption p + p {
   font: 1rem/1.5 Georgia, "Times New Roman", serif;
 }
 
+/* Share the Chinese and English rows even when just one caption wraps. */
+@media (min-width: 640px) {
+  @supports (grid-template-rows: subgrid) {
+    .simulations { row-gap: 0; }
+    .simulations figure, .simulations figcaption {
+      display: grid;
+      grid-template-rows: subgrid;
+    }
+    .simulations figure { grid-row: span 4; }
+    .simulations figcaption { grid-row: span 2; }
+  }
+}
+
 @media (max-width: 639px) {
   header { padding-block: 1rem 0.75rem; }
   h1 { font-size: 1.8rem; }
@@ -140,66 +215,7 @@ figcaption p + p {
     --plot-height: min(62vw, 16rem);
   }
   #beam-on-cart .simulations { --plot-height: min(85vw, 20rem); }
-  .demo-preview span { min-height: 1.5rem; }
-}
-
-.demo-player {
-  width: min(58rem, 94vw);
-  max-height: 92vh;
-  max-height: 92dvh;
-  box-sizing: border-box;
-  border: 0;
-  border-radius: 0.8rem;
-  padding: clamp(0.65rem, 2vw, 1rem);
-  color: var(--ink);
-  text-align: left;
-}
-
-.demo-player:not([open]) { display: none; }
-.demo-player::backdrop { background: rgba(16, 29, 39, 0.76); }
-.demo-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-.demo-heading form { margin: 0; }
-.demo-player button {
-  font: inherit;
-  font-size: 0.84rem;
-  padding: 0.32rem 0.72rem;
-  color: var(--brand);
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  background: #f6fafb;
-  cursor: pointer;
-}
-.demo-player button:hover { background: #eaf4f7; }
-.demo-stage {
-  position: relative;
-  width: 100%;
-  max-height: 68vh;
-  max-height: min(68dvh, max(8rem, 92dvh - 10rem));
-  margin-block: 0.7rem;
-  background: white center / contain no-repeat;
-}
-.demo-stage video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  background: white;
-}
-.demo-stage.is-pending video { opacity: 0; pointer-events: none; }
-.demo-tools, .demo-feedback {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  font-size: 0.86rem;
-  color: var(--ink-muted);
-}
-.demo-feedback { margin-right: auto; min-height: 1.6rem; }
-.demo-tools a { color: var(--brand); text-underline-offset: 0.18em; }
-@media (max-width: 540px) {
-  .demo-heading { font-size: 0.9rem; }
-  .demo-tools { flex-wrap: wrap; row-gap: 0.1rem; }
-  .demo-feedback { flex-basis: 100%; }
+  .demo-toggle { min-height: 2.35rem; }
 }
 
 .mirror-list {
@@ -229,7 +245,8 @@ footer { padding-block: 1rem; font-size: 0.9rem; text-align: center; }
 
 @media print {
   header, main, footer { width: 100%; }
-  .site-nav, .demo-preview span, .comment-wrapper, footer { display: none; }
+  .site-nav, .demo-tools, .demo-stage .motion, .comment-wrapper, footer { display: none; }
+  .demo-stage.is-playing > img:first-child { opacity: 1; }
   figure { break-inside: avoid; }
   .simulations, #beam-on-cart .simulations { --plot-height: 54mm; }
 }

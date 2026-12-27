@@ -1,104 +1,74 @@
-const dialog = document.querySelector('.demo-player');
-if (dialog && typeof dialog.showModal === 'function') {
-  const stage = dialog.querySelector('.demo-stage');
-  const video = stage.querySelector('video');
-  const status = dialog.querySelector('.demo-status');
-  const retry = dialog.querySelector('.demo-retry');
-  const hd = dialog.querySelector('.demo-hd');
-  let loadingTimer;
-  let current;
+for (const button of document.querySelectorAll('.demo-toggle')) {
+  const stage = document.getElementById(button.getAttribute('aria-controls'));
+  const gifLink = button.parentElement.querySelector('.demo-original');
+  const idleLabel = button.textContent;
+  let media = null;
 
-  function message(text = '') {
-    clearTimeout(loadingTimer);
-    loadingTimer = null;
-    status.textContent = text;
+  function state(name, label) {
+    button.dataset.state = name;
+    button.textContent = label;
+    stage.setAttribute('aria-busy', String(name === 'loading'));
   }
 
-  function loading() {
-    if (loadingTimer || !dialog.open) return;
-    loadingTimer = setTimeout(() => message('Loading simulation…'), 300);
+  function stop(failed = false) {
+    stage.classList.remove('is-playing');
+    media.remove();
+    media.removeAttribute('src');
+    if (media instanceof HTMLVideoElement) media.load();
+    media = null;
+    state(failed ? 'failed' : 'idle', failed ? 'Retry simulation' : idleLabel);
   }
 
-  function failed() {
-    if (!dialog.open) return;
-    stage.classList.add('is-pending');
-    retry.hidden = false;
-    message('Video unavailable.');
-  }
-
-  function play() {
-    const link = current;
-    retry.hidden = true;
-    stage.classList.add('is-pending');
-    message();
-    loading();
-    video.src = link.href;
-    video.play().catch(error => {
-      if (!dialog.open || link !== current || error.name === 'AbortError') return;
-      if (error.name === 'NotAllowedError') {
-        stage.classList.remove('is-pending');
-        message('Press Play to start.');
-      } else {
-        failed();
-      }
+  function mount(element, event) {
+    media = element;
+    element.className = 'motion';
+    element.setAttribute('aria-hidden', 'true');
+    element.addEventListener(event, () => {
+      if (element !== media) return;
+      stage.classList.add('is-playing');
+      state('playing', 'Static figure');
     });
+    stage.append(element);
+    state('loading', 'Cancel loading');
   }
 
-  for (const link of document.querySelectorAll('.demo-preview')) {
-    link.setAttribute('aria-haspopup', 'dialog');
-    link.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
-      event.preventDefault();
-      current = link;
-      const image = link.querySelector('img');
-      dialog.querySelector('#demo-title').textContent = image.alt;
-      dialog.querySelector('.demo-original').href = link.dataset.original;
-      hd.hidden = !link.dataset.hd;
-      if (hd.hidden) hd.removeAttribute('href');
-      else hd.href = link.dataset.hd;
-
-      // Keep the cached diagram visible until the video's first frame is available.
-      stage.style.aspectRatio = link.dataset.ratio;
-      stage.style.backgroundImage = `url("${image.currentSrc || image.src}")`;
-      const frame = new Image();
-      frame.onload = () => {
-        if (current === link) stage.style.backgroundImage = `url("${frame.src}")`;
-      };
-      frame.src = link.dataset.poster;
-      video.poster = frame.src;
-      dialog.showModal();
-      play();
-    });
+  function playGif() {
+    const gif = new Image();
+    gif.alt = '';
+    gif.onerror = () => {
+      if (gif === media) stop(true);
+    };
+    mount(gif, 'load');
+    gif.src = button.dataset.gif || gifLink.href;
   }
 
-  retry.addEventListener('click', play);
-  video.addEventListener('waiting', () => {
-    if (!video.paused && !video.error) loading();
-  });
-  video.addEventListener('playing', () => {
-    stage.classList.remove('is-pending');
-    message();
-  });
-  video.addEventListener('pause', () => {
-    if (!video.error) message();
-  });
-  video.addEventListener('error', () => {
-    if (video.error) failed();
-  });
-  dialog.addEventListener('click', event => {
-    if (event.target !== dialog) return;
-    const rect = dialog.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right ||
-        event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
-  });
-  dialog.addEventListener('close', () => {
-    if (dialog.open) return;
-    current = null;
-    message();
-    video.pause();
-    video.removeAttribute('src');
-    video.removeAttribute('poster');
-    video.load();
-    stage.style.backgroundImage = '';
+  function playVideo() {
+    const video = document.createElement('video');
+    if (!video.canPlayType('video/mp4')) return playGif();
+
+    video.muted = true;
+    video.playsInline = true;
+    video.loop = true;
+    video.onwaiting = () => {
+      if (video === media) state('loading', 'Cancel loading');
+    };
+    const failed = () => {
+      // An old play promise may reject after a quick cancel and restart.
+      if (video !== media) return;
+      const decodeFailure = video.error?.code === MediaError.MEDIA_ERR_DECODE;
+      stop(!decodeFailure);
+      // Don't fetch a large GIF automatically after a network failure.
+      if (decodeFailure) playGif();
+    };
+    video.onerror = failed;
+    mount(video, 'playing');
+    video.src = button.dataset.video;
+    video.play().catch(failed);
+  }
+
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    if (media) stop();
+    else playVideo();
   });
 }

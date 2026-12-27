@@ -31,10 +31,10 @@
     <link rel="shortcut icon" href="../assets/photo/favicon-32x32.png?v=3" />
 
     <link rel="stylesheet" href="nav-overlay.css" />
-    <script src="scripts.js?v=3" defer></script>
+    <script src="scripts.js?v=5" defer></script>
     <link rel="stylesheet" href="../assets/math.css" />
     <script src="../assets/js/site-math.js" defer></script>
-    <link rel="stylesheet" href="styles.css?v=3" />
+    <link rel="stylesheet" href="styles.css?v=4" />
   </head>
 
   <body>
@@ -86,22 +86,30 @@
         </div>
         <div class="simulations">
           <figure>
-            <a class="demo-preview" href="control_gains_24.mp4" data-original="control_gains_24.gif"
-               data-poster="control_gains_24-frame.webp" data-ratio="844 / 1080">
-              <img src="control_gains_24_poster.webp" width="560" height="716" alt="Motion of the controlled cart-pendulum in a curvature well" loading="lazy" />
-              <span>Play simulation</span>
-            </a>
+            <div class="demo-stage" id="pendulum-motion">
+              <img id="pendulum-motion-image" src="control_gains_24_poster.webp" width="560" height="716" alt="Motion of the controlled cart-pendulum in a curvature well" loading="lazy" />
+            </div>
+            <div class="demo-tools">
+              <button type="button" class="demo-toggle" data-video="inline/control_gains_24.mp4"
+                      aria-controls="pendulum-motion" aria-describedby="pendulum-motion-image" aria-live="polite" hidden>Play simulation</button>
+              <a href="control_gains_24.mp4" target="_blank" rel="noopener">MP4</a>
+              <a class="demo-original" href="control_gains_24.gif" target="_blank" rel="noopener">GIF</a>
+            </div>
             <figcaption>
               <p lang="zh-CN">受控系统的运动曲线被约束在一个曲率阱中，直观地解释了曲率阱如何吸引摆向其底部移动.</p>
               <p>It is shown that the motion curve of the closed loop system are trapped in a "curvature well".</p>
             </figcaption>
           </figure>
           <figure>
-            <a class="demo-preview" href="curvature_vs_control_gains.mp4" data-original="curvature_vs_control_gains.gif"
-               data-poster="curvature_vs_control_gains-frame.webp" data-ratio="1152 / 1060">
-              <img src="curvature_vs_control_gains_op.webp" width="960" height="860" alt="Curvature wells at different control gains" loading="lazy" />
-              <span>Play simulation</span>
-            </a>
+            <div class="demo-stage" id="gain-response">
+              <img id="gain-response-image" src="curvature_vs_control_gains_op.webp" width="960" height="860" alt="Curvature wells at different control gains" loading="lazy" />
+            </div>
+            <div class="demo-tools">
+              <button type="button" class="demo-toggle" data-video="inline/curvature_vs_control_gains.mp4"
+                      aria-controls="gain-response" aria-describedby="gain-response-image" aria-live="polite" hidden>Play simulation</button>
+              <a href="curvature_vs_control_gains.mp4" target="_blank" rel="noopener">MP4</a>
+              <a class="demo-original" href="curvature_vs_control_gains.gif" target="_blank" rel="noopener">GIF</a>
+            </div>
             <figcaption>
               <p lang="zh-CN">研究发现，当 $ \nu > M/m $ 时，出现了具有正曲率的曲率阱，随着 $ \nu $ 增加，这些阱变得更宽、更深.</p>
               <p>It is shown that the "curvature well" with positive curvatures appear when $ \nu > M/m $ and become wider and deeper as $ \nu $ increases within the domain.</p>
@@ -114,24 +122,32 @@
         <h2>Stabilization of a Geometrically Exact Beam Hinged on a Cart</h2>
         <div class="simulations">
           <figure>
-            <a class="demo-preview" href="geb_hinged_on_cart_under_gravity-1280.mp4"
-               data-hd="geb_hinged_on_cart_under_gravity.mp4" data-original="geb_hinged_on_cart_under_gravity.gif"
-               data-poster="geb_hinged_on_cart_under_gravity-frame.webp" data-ratio="1280 / 696">
-              <img src="geb_hinged_on_cart_under_gravity_op.webp" width="1286" height="1339" alt="Free motion of the hinged beam under gravity" loading="lazy" />
-              <span>Play simulation</span>
-            </a>
+            <div class="demo-stage" id="beam-free">
+              <img id="beam-free-image" src="geb_hinged_on_cart_under_gravity_op.webp" width="1286" height="1339" alt="Free motion of the hinged beam under gravity" loading="lazy" />
+            </div>
+            <div class="demo-tools">
+              <button type="button" class="demo-toggle" data-video="inline/geb_hinged_on_cart_under_gravity.mp4?v=2"
+                      data-gif="inline/geb_hinged_on_cart_under_gravity.gif"
+                      aria-controls="beam-free" aria-describedby="beam-free-image" aria-live="polite" hidden>Play simulation</button>
+              <a href="geb_hinged_on_cart_under_gravity.mp4" target="_blank" rel="noopener">MP4</a>
+              <a class="demo-original" href="geb_hinged_on_cart_under_gravity.gif" target="_blank" rel="noopener">GIF</a>
+            </div>
             <figcaption>
               <p lang="zh-CN">不施加控制，柔性摆在重力作用下自然下落.</p>
               <p>Uncontrolled, the flexible pendulum naturally falls under the influence of gravity.</p>
             </figcaption>
           </figure>
           <figure>
-            <a class="demo-preview" href="geb_hinged_on_cart-1280.mp4"
-               data-hd="geb_hinged_on_cart.mp4" data-original="geb_hinged_on_cart.gif"
-               data-poster="geb_hinged_on_cart-frame.webp" data-ratio="1280 / 712">
-              <img src="geb_hinged_on_cart_op.webp" width="1286" height="1327" alt="Stabilization of the hinged beam on a moving cart" loading="lazy" />
-              <span>Play simulation</span>
-            </a>
+            <div class="demo-stage" id="beam-controlled">
+              <img id="beam-controlled-image" src="geb_hinged_on_cart_op.webp" width="1286" height="1327" alt="Stabilization of the hinged beam on a moving cart" loading="lazy" />
+            </div>
+            <div class="demo-tools">
+              <button type="button" class="demo-toggle" data-video="inline/geb_hinged_on_cart.mp4?v=2"
+                      data-gif="inline/geb_hinged_on_cart.gif"
+                      aria-controls="beam-controlled" aria-describedby="beam-controlled-image" aria-live="polite" hidden>Play simulation</button>
+              <a href="geb_hinged_on_cart.mp4" target="_blank" rel="noopener">MP4</a>
+              <a class="demo-original" href="geb_hinged_on_cart.gif" target="_blank" rel="noopener">GIF</a>
+            </div>
             <figcaption>
               <p lang="zh-CN">利用几何力学中新发展的场论Hamel形式，我们将受控Lagrange方法推广至无穷维力学系统，并对小车-柔性倒立摆系统构建了实时的镇定算法.</p>
               <p>By employing Hamel's formalism for infinite-dimensional mechanical systems, We have extended the CL method to infinite-dimensional mechanical systems and developed a real-time stabilization algorithm for the cart-flexible inverted pendulum system.</p>
@@ -139,23 +155,6 @@
           </figure>
         </div>
       </section>
-      <dialog class="demo-player" aria-labelledby="demo-title">
-        <div class="demo-heading">
-          <strong id="demo-title">Simulation</strong>
-          <form method="dialog"><button autofocus>Close</button></form>
-        </div>
-        <div class="demo-stage">
-          <video controls muted playsinline loop preload="none" aria-labelledby="demo-title"></video>
-        </div>
-        <div class="demo-tools">
-          <div class="demo-feedback">
-            <span class="demo-status" role="status"></span>
-            <button class="demo-retry" type="button" hidden>Retry</button>
-          </div>
-          <a class="demo-hd" target="_blank" rel="noopener" hidden>HD MP4</a>
-          <a class="demo-original" target="_blank" rel="noopener">Original GIF</a>
-        </div>
-      </dialog>
       <div class="comment-wrapper">
         <div
           data-giscus-lazy
