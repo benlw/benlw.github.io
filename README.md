@@ -70,6 +70,24 @@ For branch publishing, the expected Pages source is **Deploy from a branch / mas
 
 The homepage displays the later of its editorial revision date and the latest indexed note's publication date. For a substantive revision, update `editorialDate` in `assets/data/site-data.js`. Visits and workflow runs do not advance this date.
 
+## GitHub Activity
+
+The homepage and Projects page share a 365-day contribution calendar. Both are
+rendered from `assets/data/github-activity.json`. Its `through` field is the last
+UTC date in the snapshot. Each digit in `levels` represents one day, oldest
+first: 0 for no activity and 1 to 4 for GitHub's contribution quartiles.
+The figure reports active days, not the number of commits.
+
+**Update Site and GitHub Activity** checks GitHub's GraphQL API daily at 00:47 UTC
+(08:47 Beijing time). To check on demand, select **Run workflow** on `master`.
+The workflow uses the repository's built-in `GITHUB_TOKEN`. Neither a token nor
+a network connection is required to build the site from the saved data.
+
+The workflow publishes changes to activity levels and rolls the calendar forward
+at the start of each UTC week. Empty days alone do not trigger a commit within
+the week. A failed request or an incomplete calendar leaves the last successful
+snapshot in place. Refreshing the calendar does not advance the editorial date.
+
 ## Local Preview
 
 From the repository root:

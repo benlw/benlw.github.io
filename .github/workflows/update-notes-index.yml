@@ -1,4 +1,4 @@
-name: Update Notes Index
+name: Update Site and GitHub Activity
 
 on:
   push:
@@ -6,6 +6,8 @@ on:
       - master
     paths:
       - "assets/data/site-data.js"
+      - "assets/data/github-activity.json"
+      - "assets/research/*.webp"
       - "styles.css"
       - "index.html"
       - "selected/index.html"
@@ -16,6 +18,9 @@ on:
       - "notes/**/*.html"
       - "tools/build-site.mjs"
       - "tools/build-pages.mjs"
+      - "tools/github-activity.mjs"
+      - "tools/update-github-activity.mjs"
+      - "tools/test-github-activity.mjs"
       - "tools/build-notes-index.mjs"
       - "tools/validate-notes.mjs"
       - "tools/build-sitemap.mjs"
@@ -24,6 +29,8 @@ on:
       - "CNAME"
       - "!notes/_template.html"
   schedule:
+    # Daily at 08:47 in Beijing: refresh the contribution calendar.
+    - cron: "47 0 * * *"
     # Sunday 19:30 UTC = Monday 03:30 in Beijing.
     - cron: "30 19 * * 0"
   workflow_dispatch:
@@ -54,15 +61,28 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Validate notes and rebuild static pages
+      - name: Check the static build and calendar
+        run: node --test tools/test-site-build.mjs tools/test-github-activity.mjs
+
+      - name: Refresh GitHub activity
+        if: github.event.schedule == '47 0 * * *' || github.event_name == 'workflow_dispatch'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node tools/update-github-activity.mjs
+
+      - name: Rebuild static pages
         run: |
-          node --test tools/test-site-build.mjs
-          node tools/build-site.mjs
+          if [[ "${{ github.event.schedule }}" == "47 0 * * *" ]]; then
+            node tools/build-pages.mjs
+          else
+            node tools/build-site.mjs
+          fi
 
       - name: Commit and push if changed
         id: commit
         run: |
           outputs=(
+            assets/data/github-activity.json
             index.html selected/index.html ongoing/index.html projects/index.html notes/index.html
             2024/index.html 2024/404.html 2025/index.html 2025/404.html
             notes/notes-index.json notes/notes-index.js sitemap.xml robots.txt
@@ -74,7 +94,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Refresh static pages, notes index and sitemap"
+          git commit -m "Refresh generated site content"
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
 

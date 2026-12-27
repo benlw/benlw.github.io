@@ -1,7 +1,11 @@
 #!/usr/bin/env node
 
+import { readFileSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import data from "../assets/data/site-data.js";
+import { renderActivity } from "./github-activity.mjs";
+
+const activity = renderActivity(JSON.parse(await readFile("assets/data/github-activity.json", "utf8")));
 
 // The notes index is already sorted by pin order, publication date and title.
 const { items: notes } = JSON.parse(await readFile("notes/notes-index.json", "utf8"));
@@ -45,15 +49,40 @@ function actions(items, base) {
   return `<span class="title-actions">${badges.join("")}</span>`;
 }
 
+// Reserve space for lazy-loaded figures using the WebP canvas or frame header.
+function figureSize(path) {
+  if (!path.endsWith(".webp")) return "";
+  const bytes = readFileSync(path);
+  let width, height;
+  switch (bytes.toString("ascii", 12, 16)) {
+    case "VP8 ":
+      width = bytes.readUInt16LE(26) & 0x3fff;
+      height = bytes.readUInt16LE(28) & 0x3fff;
+      break;
+    case "VP8L":
+      width = (bytes.readUInt16LE(21) & 0x3fff) + 1;
+      height = ((bytes.readUInt32LE(21) >>> 14) & 0x3fff) + 1;
+      break;
+    case "VP8X":
+      width = bytes.readUIntLE(24, 3) + 1;
+      height = bytes.readUIntLE(27, 3) + 1;
+      break;
+    default:
+      return "";
+  }
+  return ` width="${width}" height="${height}"`;
+}
+
 function publication(item, base) {
+  const image = escapeHtml(base + item.image);
   const authors = item.authors.map((author) => {
     const name = escapeHtml(typeof author === "string" ? author : author.name);
     return author.url ? `<a ${link(author.url, base)}>${name}</a>` : name;
   });
   return `<article class="research-card">
-  <div class="research-media">
-    <img src="${escapeHtml(base + item.image)}" alt="${escapeHtml(item.alt)}" loading="lazy" />
-  </div>
+  <a class="research-media" href="${image}"${newTab} title="Open full-size figure in a new tab">
+    <img src="${image}" alt="${escapeHtml(item.alt)}"${figureSize(item.image)} loading="lazy" />
+  </a>
   <div class="research-content">
     <h3>${escapeHtml(item.title)} ${actions(item.actions, base)}</h3>
     <p class="research-meta">${authors.join(", ")}. <strong>${escapeHtml(item.venue)}</strong></p>
@@ -116,6 +145,7 @@ async function build(page, lists) {
   const base = page === "index.html" ? "" : "../";
   const original = await readFile(page, "utf8");
   let html = insert(original, page, "nav", navigation(page, base));
+  if (lists.includes("projects")) html = insert(html, page, "activity", activity);
   if (!base) {
     // Only the root page can inline the stylesheet without rebasing asset URLs.
     const css = (await readFile("styles.css", "utf8")).trim();

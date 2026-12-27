@@ -44,12 +44,15 @@ test("static pages follow shared data and notes without a browser or network", a
     "index.html", "selected/index.html", "ongoing/index.html", "projects/index.html",
     "notes/index.html", "2024/index.html", "2024/404.html", "2025/index.html", "2025/404.html",
   ];
-  const scripts = ["build-site", "validate-notes", "build-notes-index", "build-pages", "build-sitemap"];
+  const scripts = ["build-site", "validate-notes", "build-notes-index", "build-pages", "build-sitemap", "github-activity"];
   for (const name of [...pages, "styles.css", ...scripts.map((s) => `tools/${s}.mjs`)]) {
     await mkdir(path.dirname(file(name)), { recursive: true });
     await copyFile(new URL(`../${name}`, import.meta.url), file(name));
   }
   await mkdir(file("assets/data"), { recursive: true });
+  const setCalendar = (level) => writeFile(file("assets/data/github-activity.json"),
+    JSON.stringify({ through: "2026-08-09", levels: "0".repeat(364) + level }));
+  await setCalendar(0);
   const data = {
     editorialDate: "2026-01-01",
     selectedResearch: [{
@@ -66,6 +69,7 @@ test("static pages follow shared data and notes without a browser or network", a
   const initial = await read("index.html");
   assert.match(initial, /<style>.*@font-face/);
   assert.match(initial, /datetime="2026-01-01"/);
+  assert.match(initial, /0 active days in the past year/);
   assert.match(initial, /No notes available yet/);
   assert.match(initial, /A &amp; B/);
   assert.match(initial, /href="2024\/#demo"/);
@@ -73,6 +77,7 @@ test("static pages follow shared data and notes without a browser or network", a
 
   data.selectedResearch[0].title = "Revised";
   await setData();
+  await setCalendar(4);
   for (let i = 1; i <= 7; i++) {
     const name = `note-${i}.html`;
     await writeFile(file("notes/" + name), `<title>Note ${i} & test</title>
@@ -83,12 +88,16 @@ test("static pages follow shared data and notes without a browser or network", a
   }
   build();
   const result = await Promise.all(pages.map(read));
-  const [home, selected, , , listing] = result;
+  const [home, selected, , projects, listing] = result;
   for (const page of result) {
     assert.match(page, /class="nav-links"/);
     assert.doesNotMatch(page, /src="[^"]*(?:site-data|site-render|notes-index)\.js"/);
   }
   for (const page of [home, selected]) assert.match(page, /<h3>Revised /);
+  for (const page of [home, projects]) {
+    assert.match(page, /1 active day in the past year/);
+    assert.doesNotMatch(page, /ghchart\.rshah\.org/);
+  }
   assert.match(home, /datetime="2026-04-07"/);
   assert.equal(home.match(/class="note-row"/g).length, 6);
   assert.match(home, /note-1\.html[\s\S]*note-7\.html/);
