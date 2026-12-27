@@ -1,5 +1,5 @@
 module.exports = {
-  editorialDate: "2026-12-13",
+  editorialDate: "2026-12-27",
 
   selectedResearch: [
     {

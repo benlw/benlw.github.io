@@ -5,4 +5,12 @@
     overflow-x: auto;
     padding-block: 0.2em;
   }
+
+  /* Tall MathJax delimiters can create a vertical scroll area in WebKit. */
+  [data-reading-content] mjx-container[jax="CHTML"][display="true"] {
+    overflow-y: hidden;
+  }
+  [data-reading-content] mjx-container[jax="CHTML"][display="true"] > mjx-math {
+    font-size: 90%;
+  }
 }

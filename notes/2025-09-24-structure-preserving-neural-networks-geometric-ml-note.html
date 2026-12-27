@@ -432,9 +432,10 @@ else:
           物理方程以残差形式编码到 <code>src/pytdcrpinn/_physics_fn.py</code>。
           例如位置方程可写为：
           \[
-            \frac{\partial \mathbf{p}(s)}{\partial s} = \mathbf{R}(s)\mathbf{v}(s),
-            \quad
-            \mathcal{R}_p := \frac{\partial \mathbf{p}(s)}{\partial s} - \mathbf{R}(s)\mathbf{v}(s) = \mathbf{0}.
+            \begin{gathered}
+              \frac{\partial \mathbf{p}(s)}{\partial s} = \mathbf{R}(s)\mathbf{v}(s),\\[4pt]
+              \mathcal{R}_p := \frac{\partial \mathbf{p}(s)}{\partial s} - \mathbf{R}(s)\mathbf{v}(s) = \mathbf{0}.
+            \end{gathered}
           \]
         </p>
 

@@ -9,8 +9,8 @@
     <meta name="note-pinned" content="0" />
     <meta name="note-pin-order" content="" />
     <meta name="author" content="Benliang_W" />
-    <meta name="description" content="A parallel Hamel field integrator for geometrically exact shells, illustrated by a double pendulum, shell buckling and four-thread performance tests." />
-    <link rel="icon" href="../assets/photo/favicon-32x32.png" />
+    <meta name="description" content="How a staggered Hamel integrator advances a shell mesh in parallel, with simulations of a tumbling cylinder, a double pendulum and a buckling spherical shell." />
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/photo/favicon-32x32.png?v=3" />
     <link rel="canonical" href="https://5imcs.com/notes/2026-11-24-hamel-shell-dynamics.html" />
     <link rel="stylesheet" href="../assets/math.css" />
     <style>
@@ -185,11 +185,11 @@
         line-height: 1.3;
         margin: 0 0 0.45rem;
       }
-      article h2 { font-size: 1.22rem; margin: 1.5rem 0 0.5rem; }
-      article h3 { font-size: 1.04rem; margin: 1.1rem 0 0.5rem; }
-      .authors { margin: 0.4rem 0 1rem; }
-      figure { margin: 0.8rem 0; }
+      article h2 { font-size: 1.2rem; line-height: 1.35; margin: 1rem 0 0.35rem; }
+      article h3 { font-size: 1rem; line-height: 1.35; margin: 0 0 0.25rem; }
+      .authors, .abstract, figure { margin: 0; }
       figure picture { display: block; min-width: 0; }
+      .full-figure { display: block; cursor: zoom-in; }
       figure img {
         display: block;
         max-width: 100%;
@@ -197,41 +197,105 @@
         object-fit: contain;
         margin-inline: auto;
       }
-      .method img { width: 30rem; }
-      .case:not(.strip) figure > picture img { max-height: 25rem; }
-      figcaption { margin-top: 0.4rem; color: #50616f; font-size: 0.9rem; }
+      figcaption { margin-top: 0.3rem; color: #50616f; font-size: 0.88rem; line-height: 1.45; }
       figcaption a { color: #1b5e7a; }
-      .update { padding-left: 1.4rem; }
-      .update li + li { margin-top: 0.35rem; }
+      .method-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
+        gap: 0.55rem 1rem;
+        align-items: center;
+        text-align: center;
+      }
+      .method-layout img { width: min(100%, 24rem); }
+      .updates { grid-column: 2; grid-row: 1 / 3; }
+      .updates h3 ~ h3 { margin-top: 0.7rem; }
+      .method-layout mjx-container[display="true"] {
+        margin: 0 !important;
+        padding-block: 0.12em;
+      }
+      .case-heading {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        margin-bottom: 0.25rem;
+      }
+      .case-heading h3 { margin: 0; }
+      .figure-toggle {
+        flex: none;
+        border: 1px solid #c9dce4;
+        border-radius: 1rem;
+        background: #f6fafb;
+        color: #1b5e7a;
+        font: inherit;
+        font-weight: 600;
+        line-height: 1.4;
+        font-size: 0.8rem;
+        min-width: 8rem;
+        padding: 0.32rem 0.6rem;
+        cursor: pointer;
+      }
+      .figure-toggle:is(:hover, :focus-visible) { border-color: #5085a0; background: #eaf4f7; }
       .plots {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         align-items: center;
       }
-      .pendulum .plots { grid-template-columns: 35% 65%; }
-      @media screen and (max-width: 680px) {
-        .plots, .pendulum .plots {
-          grid-template-columns: minmax(0, 1fr);
-          gap: 0.75rem;
+      .pendulum .plots { grid-template-columns: 38% 62%; }
+      @media screen {
+        .case + .case { margin-top: 1rem; }
+        .case figcaption { text-align: center; text-wrap: balance; }
+        /* The static picture sets the layout even while an animation is playing. */
+        .animation-view { position: relative; min-width: 0; }
+        .animation-view > .motion {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+          margin: auto;
+          opacity: 0;
         }
-        .pendulum .plots picture:first-child img { max-width: min(100%, 14rem); }
+        .animation-view.is-playing > picture { opacity: 0; }
+        .animation-view.is-playing > .motion { opacity: 1; }
+        .strip img { width: min(100%, 30rem); }
+        .tumbling picture img { width: 100%; height: clamp(10rem, 27vw, 14.25rem); }
+        .tumbling .motion { max-width: 12.5rem; }
+        .cup picture img { width: 100%; height: clamp(11rem, 25vw, 13.5rem); }
+        .pendulum .plots { max-width: 39rem; margin-inline: auto; }
+        .pendulum .animation-view picture img { width: 100%; height: 12rem; }
+      }
+      @media screen and (max-width: 639px) {
+        .method-layout, .performance .plots { grid-template-columns: minmax(0, 1fr); }
+        .updates { grid-column: auto; grid-row: auto; }
+        .method-layout img { width: min(95%, 19rem); }
+        .method-layout { font-size: clamp(0.89rem, 4.4vw, 1rem); }
+        .performance img { max-width: min(100%, 23rem); }
+      }
+      @media screen and (max-width: 559px) {
+        .tumbling picture img { height: min(65vw, 16rem); }
+        .pendulum .plots { grid-template-columns: minmax(0, 1fr); }
+        .pendulum .animation-view picture img { height: 9.5rem; }
+        .pendulum .plots a img { max-width: min(100%, 23rem); }
+        .figure-toggle { min-height: 2rem; }
       }
       @page { size: A3 portrait; margin: 10mm 12mm; }
       @media print {
-        body { padding: 0; background: white; font: 11pt/1.3 Georgia, serif; }
+        body { padding: 0; background: white; font: 10pt/1.2 Georgia, serif; }
         html body.has-reading-sidebar main, main { display: block; border: 0; padding: 0; max-width: none; }
-        .top-links, .reading-progress, .reading-map, .related-notes, .comment-wrapper, .meta { display: none; }
-        article h1 { font-size: 23pt; margin-bottom: 2mm; }
-        article h2 { margin: 2mm 0 1mm; font-size: 16pt; }
+        .top-links, .reading-progress, .reading-map, .related-notes, .comment-wrapper, .meta, .figure-toggle, .motion { display: none; }
+        article h1 { font-size: 18pt; margin-bottom: 2mm; }
+        article h2 { margin: 2mm 0 1mm; font-size: 14pt; }
         article h3 { margin: 2mm 0; font-size: 12pt; }
         .authors { margin: 0 0 3mm; }
-        .method-layout, .gallery, .performance figure { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 6mm; }
-        .update, .abstract { margin: 0; }
+        .gallery, .performance figure { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm 6mm; }
+        .case-heading { margin: 2mm 0; }
+        .method mjx-container[display="true"] { margin: 1mm 0 !important; break-inside: avoid; }
+        .case { break-inside: avoid; }
         figure { break-inside: avoid; margin: 1mm 0; }
-        .method img { width: auto; max-height: 46mm; }
-        .strip img, .case:not(.strip) figure > picture img { width: auto; max-height: 52mm; }
-        .performance figure { grid-template-columns: 2fr 1fr; align-items: center; }
-        figcaption { margin-top: 1mm; font-size: 10pt; }
+        .method img { width: auto; max-height: 39mm; }
+        .case picture img, .plots img { width: auto; max-height: 48mm; }
+        .performance figure { grid-template-columns: 3fr 2fr; align-items: center; }
+        figcaption { margin-top: 1mm; font-size: 9.5pt; }
       }
     </style>
   </head>
@@ -256,87 +320,133 @@
       </section>
       <article data-reading-content>
         <h1>A parallel staggered Hamel field integrator for geometrically exact shell dynamics</h1>
-        <p class="meta"><time datetime="2026-11-24">2026-11-24</time> · Updated <time datetime="2026-12-13">2026-12-13</time> · #hamel-integrator #shell-dynamics #parallel-computing #numerical-methods</p>
+        <p class="meta"><time datetime="2026-11-24">2026-11-24</time> · Updated <time datetime="2026-12-27">2026-12-27</time> · #hamel-integrator #shell-dynamics #parallel-computing #numerical-methods</p>
         <p class="authors">
           Zhipeng An, <a href="https://www.researchgate.net/profile/Benliang-Wang-3" target="_blank" rel="noopener noreferrer">Benliang Wang</a>,
           <a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=szJq95oAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" target="_blank" rel="noopener noreferrer">Donghua Shi</a> and Bin Huang
         </p>
         <section aria-labelledby="abstract" class="abstract-section">
           <h2 id="abstract">Abstract</h2>
-          <p class="abstract">We derive a staggered Hamel field integrator for geometrically exact shells from a discrete action on \(\mathrm{SE}(3)\). The strains at the current time level determine the internal forces, so we can solve for the half-step velocities independently at each unconstrained node. Exact group transport then updates the relative frames along the edges and preserves closure around initially compatible cells. For smooth unconstrained motion on a fixed mesh, consistent initialization gives second-order accuracy in configuration and synchronized body momentum.</p>
+          <p class="abstract">We derive a staggered Hamel field integrator for geometrically exact shell dynamics that solves the nodal half-step velocity equations in parallel and then updates the edge strains in both material directions by exact group transport.</p>
         </section>
         <section aria-labelledby="method" class="method">
-          <h2 id="method">One staggered time step</h2>
+          <h2 id="method">Staggered Hamel field integrator</h2>
           <div class="method-layout">
             <figure>
-              <picture>
-                <source type="image/webp" srcset="media/2026-11-24-hamel-shell-dynamics/staggered-update.webp" />
-                <img alt="Two spatial mesh layers joined by dashed time lines. Orange diamonds locate the half-step velocities. The shaded face follows one spatial edge between the two layers." height="726" fetchpriority="high" src="media/2026-11-24-hamel-shell-dynamics/staggered-update.png" width="1142" />
-              </picture>
-              <figcaption>The diamonds mark half-step velocities. The shaded face follows one edge from time level \(n\) to \(n+1\).</figcaption>
+              <a class="full-figure" href="media/2026-11-24-hamel-shell-dynamics/staggered-update.png" target="_blank" rel="noopener" title="Open the staggered grid at full resolution">
+                <picture>
+                  <source type="image/webp" srcset="media/2026-11-24-hamel-shell-dynamics/staggered-update.webp" />
+                  <img alt="Two spatial mesh layers joined by dashed time lines. Orange diamonds locate the half-step velocities. The shaded face follows one spatial edge between the two layers." height="726" fetchpriority="high" src="media/2026-11-24-hamel-shell-dynamics/staggered-update.png" width="1142" />
+                </picture>
+              </a>
             </figure>
-            <ol class="update">
-              <li>
-                <strong>Assemble the forces.</strong> The edge strains at time level \(n\) determine the internal forces and moments at the nodes.</li>
-              <li>
-                <strong>Solve at each free node.</strong> With these forces, the applied loads and the preceding half-step momentum, each node solves its own Hamel equation for the new half-step velocity. This velocity gives the rigid-motion increment \(T\) at that node.</li>
-              <li>
-                <strong>Advance the mesh.</strong> Each node updates its position and orientation. Each edge uses the increments at its two ends to transport its stored relative motion and recover the new strain. Edges in both mesh directions can advance in parallel.</li>
-            </ol>
+            <div class="updates">
+              <h3 id="momentum">Nodal half-step velocity</h3>
+              \[
+                \left\{
+                \begin{aligned}
+                  M_a^n &= \operatorname{Ad}_{T_a^{n-1}}^{*} M_a^{n-1} \\
+                        &\quad + \Delta t\bigl(A_a f_a^n-\mathcal F_{a,\mathrm{int}}^n\bigr),\\[3pt]
+                  M_a^n &= A_a\,\operatorname{dexp}_{\Delta t\,\zeta_a^{n+1/2}}^{-*}
+                              K_a\,\zeta_a^{n+1/2},\\[3pt]
+                  T_a^n &= \exp(\Delta t\,\zeta_a^{n+1/2}).
+                \end{aligned}
+                \right.
+              \]
+              <h3 id="transport">Frame and edge strain updates</h3>
+              \[
+                \left\{
+                \begin{aligned}
+                  g_a^{n+1} &= g_a^n T_a^n,\\
+                  \widehat S_e^{n+1} &= (T_{L(e)}^n)^{-1}\widehat S_e^n T_{R(e)}^n,\\
+                  \Gamma_e^{n+1} &= \ell_e^{-1}\log\widehat S_e^{n+1},\\
+                  \gamma_e^{n+1} &= \Gamma_e^{n+1}-e_{\alpha(e)},\\
+                  q_e^{n+1} &= \gamma_e^{n+1}-\gamma_{e,\mathrm{ref}}.
+                \end{aligned}
+                \right.
+              \]
+            </div>
+            <div>
+              <h3 id="closure">Cell closure</h3>
+              \[
+                \begin{gathered}
+                  \widehat{\mathcal P}_a^{n+1}
+                  = (T_a^n)^{-1}\widehat{\mathcal P}_a^n T_a^n,\\[5pt]
+                  \widehat{\mathcal P}_a^0 = I
+                  \quad\Longrightarrow\quad \widehat{\mathcal P}_a^n = I.
+                \end{gathered}
+              \]
+            </div>
           </div>
         </section>
         <section aria-labelledby="results" class="results">
           <h2 id="results">Numerical results</h2>
-          <!-- Keep figures available for printing before scroll, but prioritize the method diagram. -->
-          <div class="gallery">
+          <div class="gallery" id="cases">
             <section aria-labelledby="strip" class="case strip">
-              <h3 id="strip">Rolling a cantilever strip into a circle</h3>
+              <h3 id="strip">Rolling a cantilever strip</h3>
               <figure>
                 <picture>
                   <source type="image/webp" srcset="media/2026-11-24-hamel-shell-dynamics/cantilever-strip.webp" />
                   <img alt="Oblique views of the strip at 35% and 70% of the full end moment, followed by its nearly circular profile at full load, viewed along the width." height="829" fetchpriority="low" decoding="async" src="media/2026-11-24-hamel-shell-dynamics/cantilever-strip.png" width="1743" />
                 </picture>
-                <figcaption>At an end moment of \(\frac{2\pi EI}{L}\), the analytical centerline makes one full turn. The final panel shows the computed profile in the bending plane, at the same scale as the two oblique views. The tip-to-clamp distance is 0.046% of the initial length \(L\).</figcaption>
+                <figcaption>At the full end moment \(2\pi EI/L\), the tip-to-clamp distance is 0.046% of the strip length \(L\).</figcaption>
               </figure>
             </section>
-            <section aria-labelledby="tumbling" class="case">
-              <h3 id="tumbling">Tumbling cylinder</h3>
+            <section aria-labelledby="tumbling" class="case tumbling">
+              <div class="case-heading">
+                <h3 id="tumbling">Tumbling cylinder</h3>
+                <button class="figure-toggle" type="button" aria-controls="cylinder-view" aria-describedby="tumbling" aria-live="polite" hidden>Show animation</button>
+              </div>
               <figure>
-                <picture>
-                  <source type="image/webp" srcset="media/2026-11-24-hamel-shell-dynamics/tumbling-cylinder.webp" />
-                  <img alt="The rotating cylinder at six successive times from zero to five, shown about its moving center." height="790" fetchpriority="low" decoding="async" src="media/2026-11-24-hamel-shell-dynamics/tumbling-cylinder.png" width="693" />
-                </picture>
-                <figcaption>Loading ends at \(t=1\). The cylinder continues to rotate and flex in free motion. Color shows deformation magnitude normalized by the radius.</figcaption>
+                <div id="cylinder-view" class="animation-view" data-animation="media/2026-11-24-hamel-shell-dynamics/tumbling-cylinder">
+                  <picture>
+                    <source type="image/webp" media="screen and (min-width: 560px)" width="1743" height="620" srcset="media/2026-11-24-hamel-shell-dynamics/tumbling-cylinder-wide.webp" />
+                    <source type="image/webp" srcset="media/2026-11-24-hamel-shell-dynamics/tumbling-cylinder.webp" />
+                    <img alt="A cylindrical shell flexes as it tumbles after unloading." height="790" loading="lazy" decoding="async" src="media/2026-11-24-hamel-shell-dynamics/tumbling-cylinder.png" width="693" />
+                  </picture>
+                </div>
+                <figcaption>Free motion begins at \(t=1\).</figcaption>
               </figure>
             </section>
             <section aria-labelledby="double-pendulum" class="case pendulum">
-              <h3 id="double-pendulum">A double pendulum formed by two cylindrical shells</h3>
+              <div class="case-heading">
+                <h3 id="double-pendulum">Cylindrical shell double pendulum</h3>
+                <button class="figure-toggle" type="button" aria-controls="pendulum-view" aria-describedby="double-pendulum" aria-live="polite" hidden>Show animation</button>
+              </div>
               <figure>
                 <div class="plots">
-                  <picture>
-                    <source type="image/webp" srcset="media/2026-11-24-hamel-shell-dynamics/pendulum-configuration.webp" />
-                    <img alt="Two semicylindrical shells curve in opposite directions. The upper shell is supported along AB and hinged to the lower shell along CD. F marks a free corner of the lower shell." height="792" fetchpriority="low" decoding="async" src="media/2026-11-24-hamel-shell-dynamics/pendulum-configuration.png" width="708" />
-                  </picture>
-                  <picture>
-                    <source type="image/webp" srcset="media/2026-11-24-hamel-shell-dynamics/pendulum-displacement.webp" />
-                    <img alt="Vertical displacement at F over 1.5 seconds. The Hamel curve closely follows the dashed CB curve and ANCF markers through the first swing and the subsequent oscillations." height="792" fetchpriority="low" decoding="async" src="media/2026-11-24-hamel-shell-dynamics/pendulum-displacement.png" width="1323" />
-                  </picture>
+                  <div id="pendulum-view" class="animation-view" data-animation="media/2026-11-24-hamel-shell-dynamics/double-pendulum">
+                    <picture>
+                      <source type="image/webp" srcset="media/2026-11-24-hamel-shell-dynamics/pendulum-configuration.webp" />
+                      <img alt="Two hinged semicylindrical shells form a double pendulum under gravity." height="792" loading="lazy" decoding="async" src="media/2026-11-24-hamel-shell-dynamics/pendulum-configuration.png" width="708" />
+                    </picture>
+                  </div>
+                  <a class="full-figure" href="media/2026-11-24-hamel-shell-dynamics/pendulum-displacement.png" target="_blank" rel="noopener" title="Open the displacement plot at full resolution">
+                    <picture>
+                      <source type="image/webp" srcset="media/2026-11-24-hamel-shell-dynamics/pendulum-displacement.webp" />
+                      <img alt="Vertical displacement at F over 1.5 seconds. The Hamel curve closely follows the dashed CB curve and ANCF markers through the first swing and the subsequent oscillations." height="792" fetchpriority="low" decoding="async" src="media/2026-11-24-hamel-shell-dynamics/pendulum-displacement.png" width="1323" />
+                    </picture>
+                  </a>
                 </div>
                 <figcaption>
-                  We release the two semicylindrical shells from rest under gravity. The hinge \(CD\) prevents slip but allows relative rotation.
-                  At \(t=0.675\,\mathrm{s}\), the vertical displacement at the free corner \(F\) reaches its minimum of \(-1.580\,\mathrm{m}\).
-                  Over 1.5 s, the root-mean-square difference, normalized by the peak magnitude of each reference curve, is 1.02% for <a href="https://doi.org/10.6052/0459-1879-21-584" target="_blank" rel="noopener noreferrer">Zhang et al. (CB)</a> and 0.48% for <a href="https://doi.org/10.1007/s11071-012-0582-0" target="_blank" rel="noopener noreferrer">Liu et al. (ANCF)</a>.
+                  At \(F\), \(u_z\) reaches \(-1.580\,\mathrm{m}\) at \(t=0.675\,\mathrm{s}.\)
+                  Peak-normalized RMS differences: 1.02% (<a href="https://doi.org/10.6052/0459-1879-21-584" target="_blank" rel="noopener noreferrer">CB</a>) and 0.48% (<a href="https://doi.org/10.1007/s11071-012-0582-0" target="_blank" rel="noopener noreferrer">ANCF</a>).
                 </figcaption>
               </figure>
             </section>
-            <section aria-labelledby="cup" class="case">
-              <h3 id="cup">Buckling and rebound of an open spherical shell</h3>
+            <section aria-labelledby="cup" class="case cup">
+              <div class="case-heading">
+                <h3 id="cup">Open spherical shell</h3>
+                <button class="figure-toggle" type="button" aria-controls="cup-view" aria-describedby="cup" aria-live="polite" hidden>Show animation</button>
+              </div>
               <figure>
-                <picture>
-                  <source type="image/webp" srcset="media/2026-11-24-hamel-shell-dynamics/open-spherical-shell.webp" />
-                  <img alt="Four configurations at times 0, 2.5, 3.5 and 8.5 show the open shell buckling and rebounding under rim loads." height="988" fetchpriority="low" decoding="async" src="media/2026-11-24-hamel-shell-dynamics/open-spherical-shell.png" width="1320" />
-                </picture>
-                <figcaption>Brank, Korelc and Ibrahimbegović studied this shell under 32 downward rim loads in Example 2 (<em>Computers &amp; Structures</em>, 2003). At point \(A\), the Hamel vertical displacement history over \(0 \le t \le 10\) differs by 0.64% in the relative \(L^2\) norm from our independent implementation of their energy-conserving finite element scheme (ANS–EC).</figcaption>
+                <div id="cup-view" class="animation-view" data-animation="media/2026-11-24-hamel-shell-dynamics/open-spherical-shell">
+                  <picture>
+                    <source type="image/webp" srcset="media/2026-11-24-hamel-shell-dynamics/open-spherical-shell.webp" />
+                    <img alt="A spherical shell with a circular opening buckles and rebounds under rim loads." height="988" loading="lazy" decoding="async" src="media/2026-11-24-hamel-shell-dynamics/open-spherical-shell.png" width="1320" />
+                  </picture>
+                </div>
+                <figcaption>During buckling and rebound, \(u_z(A)\) differs from our ANS–EC solution (Brank et al., 2003) by 0.64% in the relative \(L^2\) norm.</figcaption>
               </figure>
             </section>
           </div>
@@ -355,9 +465,7 @@
               </picture>
             </div>
             <figcaption>
-              On the 16,641-node mesh, 256 steps took 4.79 s on four threads. This gives a 2.15-fold speedup over the same kernel on one thread (10.29 s) and a 1.59-fold speedup over the original serial code (7.64 s).
-              The largest saving came from evaluating the element forces: the time fell from 6.10 s to 2.57 s.
-              Timings are medians of five runs on a four-core Intel Core i5-8259U.
+              At 16,641 nodes, four threads completed 256 steps in 4.79 s, 2.15 times faster than the same kernel on one thread and 1.59 times faster than the original serial code. Medians of five runs on an Intel Core i5-8259U.
             </figcaption>
           </figure>
         </section>
@@ -385,6 +493,82 @@
         ></div>
       </div>
     </main>
+    <script>
+      for (const button of document.querySelectorAll(".figure-toggle")) {
+        const view = document.getElementById(button.getAttribute("aria-controls"));
+        const base = view.dataset.animation;
+        const idleLabel = button.textContent;
+
+        function setLabel(text, loading = false) {
+          button.textContent = text;
+          button.title = loading ? "Cancel loading" : "";
+          if (loading) button.setAttribute("aria-label", text + " Cancel loading");
+          else button.removeAttribute("aria-label");
+          view.setAttribute("aria-busy", String(loading));
+        }
+
+        function removeMotion(media) {
+          view.classList.remove("is-playing");
+          media.remove();
+          media.removeAttribute("src");
+          if (media.tagName === "VIDEO") media.load();
+        }
+
+        function mount(media, readyEvent) {
+          media.className = "motion";
+          media.setAttribute("aria-hidden", "true");
+          media.addEventListener(readyEvent, () => {
+            if (!media.isConnected) return;
+            view.classList.add("is-playing");
+            setLabel("Static figure");
+          }, { once: true });
+          view.append(media);
+        }
+
+        function playGif() {
+          const gif = new Image();
+          gif.alt = "";
+          gif.onerror = () => {
+            if (!gif.isConnected) return;
+            removeMotion(gif);
+            setLabel("Retry animation");
+          };
+          mount(gif, "load");
+          gif.src = base + ".gif";
+        }
+
+        function playVideo() {
+          const video = document.createElement("video");
+          if (!video.canPlayType('video/mp4; codecs="avc1.640015"')) return playGif();
+          video.muted = true;
+          video.playsInline = true;
+          video.loop = true;
+          const fallback = () => {
+            // A cancelled request can still reject play() or dispatch an error.
+            if (!video.isConnected) return;
+            removeMotion(video);
+            setLabel("Loading…", true);
+            playGif();
+          };
+          video.onerror = fallback;
+          mount(video, "playing");
+          video.src = base + ".mp4";
+          video.play().catch(fallback);
+        }
+
+        button.hidden = false;
+        button.addEventListener("click", () => {
+          const media = view.querySelector(".motion");
+          if (media) {
+            removeMotion(media);
+            setLabel(idleLabel);
+          } else {
+            setLabel("Loading…", true);
+            playVideo();
+          }
+        });
+      }
+    </script>
     <script src="notes-index.js" defer></script>
     <script src="note-related.js" defer></script>
     <script src="../assets/js/giscus-lazy.js" defer></script>
