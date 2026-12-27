@@ -207,8 +207,13 @@
         text-align: center;
       }
       .method-layout img { width: min(100%, 24rem); }
-      .updates { grid-column: 2; grid-row: 1 / 3; }
-      .updates h3 ~ h3 { margin-top: 0.7rem; }
+      .updates {
+        grid-column: 2;
+        grid-row: 1 / 3;
+        display: flex;
+        flex-direction: column;
+        gap: 0.7rem;
+      }
       .method-layout mjx-container[display="true"] {
         margin: 0 !important;
         padding-block: 0.12em;
@@ -263,6 +268,22 @@
         .cup picture img { width: 100%; height: clamp(11rem, 25vw, 13.5rem); }
         .pendulum .plots { max-width: 39rem; margin-inline: auto; }
         .pendulum .animation-view picture img { width: 100%; height: 12rem; }
+      }
+      @media screen and (min-width: 640px) {
+        .method-layout {
+          max-width: 48rem;
+          margin-inline: auto;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          row-gap: 0.75rem;
+        }
+        .method-layout img { width: min(100%, 19rem); }
+        .updates { display: contents; }
+        .transport { grid-area: 2 / 2; }
+        .closure { align-self: start; }
+
+        /* Tall MathJax braces can otherwise turn the display into a scroll box. */
+        .method-layout mjx-container[jax="CHTML"][display="true"] { overflow: visible; }
+        .method-layout mjx-container[jax="CHTML"][display="true"] > mjx-math { font-size: 85%; }
       }
       @media screen and (max-width: 639px) {
         .method-layout, .performance .plots { grid-template-columns: minmax(0, 1fr); }
@@ -341,32 +362,36 @@
               </a>
             </figure>
             <div class="updates">
-              <h3 id="momentum">Nodal half-step velocity</h3>
-              \[
-                \left\{
-                \begin{aligned}
-                  M_a^n &= \operatorname{Ad}_{T_a^{n-1}}^{*} M_a^{n-1} \\
-                        &\quad + \Delta t\bigl(A_a f_a^n-\mathcal F_{a,\mathrm{int}}^n\bigr),\\[3pt]
-                  M_a^n &= A_a\,\operatorname{dexp}_{\Delta t\,\zeta_a^{n+1/2}}^{-*}
-                              K_a\,\zeta_a^{n+1/2},\\[3pt]
-                  T_a^n &= \exp(\Delta t\,\zeta_a^{n+1/2}).
-                \end{aligned}
-                \right.
-              \]
-              <h3 id="transport">Frame and edge strain updates</h3>
-              \[
-                \left\{
-                \begin{aligned}
-                  g_a^{n+1} &= g_a^n T_a^n,\\
-                  \widehat S_e^{n+1} &= (T_{L(e)}^n)^{-1}\widehat S_e^n T_{R(e)}^n,\\
-                  \Gamma_e^{n+1} &= \ell_e^{-1}\log\widehat S_e^{n+1},\\
-                  \gamma_e^{n+1} &= \Gamma_e^{n+1}-e_{\alpha(e)},\\
-                  q_e^{n+1} &= \gamma_e^{n+1}-\gamma_{e,\mathrm{ref}}.
-                \end{aligned}
-                \right.
-              \]
+              <div>
+                <h3 id="momentum">Nodal half-step velocity</h3>
+                \[
+                  \left\{
+                  \begin{aligned}
+                    M_a^n &= \operatorname{Ad}_{T_a^{n-1}}^{*} M_a^{n-1} \\
+                          &\quad + \Delta t\bigl(A_a f_a^n-\mathcal F_{a,\mathrm{int}}^n\bigr),\\[3pt]
+                    M_a^n &= A_a\,\operatorname{dexp}_{\Delta t\,\zeta_a^{n+1/2}}^{-*}
+                                K_a\,\zeta_a^{n+1/2},\\[3pt]
+                    T_a^n &= \exp(\Delta t\,\zeta_a^{n+1/2}).
+                  \end{aligned}
+                  \right.
+                \]
+              </div>
+              <div class="transport">
+                <h3 id="transport">Frame and edge strain updates</h3>
+                \[
+                  \left\{
+                  \begin{aligned}
+                    g_a^{n+1} &= g_a^n T_a^n,\\
+                    \widehat S_e^{n+1} &= (T_{L(e)}^n)^{-1}\widehat S_e^n T_{R(e)}^n,\\
+                    \Gamma_e^{n+1} &= \ell_e^{-1}\log\widehat S_e^{n+1},\\
+                    \gamma_e^{n+1} &= \Gamma_e^{n+1}-e_{\alpha(e)},\\
+                    q_e^{n+1} &= \gamma_e^{n+1}-\gamma_{e,\mathrm{ref}}.
+                  \end{aligned}
+                  \right.
+                \]
+              </div>
             </div>
-            <div>
+            <div class="closure">
               <h3 id="closure">Cell closure</h3>
               \[
                 \begin{gathered}
