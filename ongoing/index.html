@@ -10,32 +10,38 @@
     />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://5imcs.com/ongoing/" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    />
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/photo/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="../assets/photo/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/photo/apple-touch-icon.png" />
     <link rel="shortcut icon" href="../assets/photo/favicon-32x32.png" />
-    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../styles.css?v=7" />
   </head>
   <body>
     <div class="page-shell">
-      <nav class="site-nav" data-site-nav data-nav-context="sub" data-base="../"></nav>
+      <nav class="site-nav" data-site-nav data-nav-context="sub">
+        <!-- build:nav -->
+        <div class="nav-links">
+          <a href="../">Home</a>
+          <a href="../selected/">Selected Research</a>
+          <a href="../ongoing/" aria-current="page">Ongoing Research</a>
+          <a href="../projects/">My Projects</a>
+          <a href="../notes/">Notes &amp; Logs</a>
+        </div>
+        <!-- /build:nav -->
+      </nav>
 
       <header class="hero reveal">
         <h1>Ongoing Research</h1>
       </header>
 
       <section class="section reveal">
-        <ul class="outline-list" data-ongoing-list data-base="../"></ul>
+        <ul class="outline-list" data-ongoing-list>
+          <!-- build:ongoing -->
+          <li id="hamel-shell-dynamics"><span class="outline-title">A parallel staggered Hamel field integrator for geometrically exact shell dynamics.</span><span class="title-actions"><a class="title-link title-link-note" href="../notes/2026-11-24-hamel-shell-dynamics.html"><i class="fa-regular fa-note-sticky" aria-hidden="true"></i> Note</a></span> We derive a staggered Hamel field integrator for geometrically exact shell dynamics that solves the nodal half-step velocity equations in parallel and then updates the edge strains in both material directions by exact group transport.</li>
+          <li id="magneto-elastic"><span class="outline-title">Magneto-elastic Geometrically Exact Beam Control.</span> Developing a closed-loop static control framework for magneto-elastic beam systems with geometric consistency.</li>
+          <li id="hamel-field-marl"><span class="outline-title">Hamel-Field Multi-Agent Deep Reinforcement Learning for Flexible Swarm Encirclement.</span> Within a flexible-swarm formation-control framework, this work develops deep reinforcement learning policies for cooperative encirclement of both stationary and moving targets.</li>
+          <!-- /build:ongoing -->
+        </ul>
       </section>
 
       <section class="section reveal">
@@ -63,9 +69,7 @@
       </footer>
     </div>
 
-    <script src="../assets/data/site-data.js" defer></script>
-    <script src="../site-render.js" defer></script>
-    <script src="../site.js" defer></script>
+    <script src="../site.js?v=7" defer></script>
     <script src="../assets/js/giscus-lazy.js" defer></script>
   </body>
 </html>

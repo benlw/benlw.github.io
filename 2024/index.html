@@ -49,7 +49,17 @@
   </head>
 
   <body>
-    <nav class="site-nav" data-site-nav data-nav-context="sub" data-base="../"></nav>
+    <nav class="site-nav" data-site-nav data-nav-context="sub">
+      <!-- build:nav -->
+      <div class="nav-links">
+        <a href="../">Home</a>
+        <a href="../selected/">Selected Research</a>
+        <a href="../ongoing/">Ongoing Research</a>
+        <a href="../projects/">My Projects</a>
+        <a href="../notes/">Notes &amp; Logs</a>
+      </div>
+      <!-- /build:nav -->
+    </nav>
     <header>
       <h1>Ben's Research</h1>
       <p class="intro-text">
@@ -222,8 +232,7 @@
       <p><a href="../" class="contact-link">Back to homepage</a></p>
     </footer>
 
-    <script src="../assets/data/site-data.js" defer></script>
-    <script src="../site-render.js" defer></script>
+    <script src="../site.js?v=7" defer></script>
     <script src="../assets/js/giscus-lazy.js" defer></script>
   </body>
 </html>

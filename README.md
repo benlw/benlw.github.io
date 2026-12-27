@@ -2,7 +2,7 @@
 
 This repository hosts a static academic homepage. It is used to present selected publications, ongoing research topics, software projects, and short technical notes.
 
-The site is intentionally lightweight: plain HTML/CSS/JavaScript with shared data and renderer scripts, and no framework-dependent build pipeline.
+The site consists of static HTML pages. A small Node.js script generates the navigation and lists before publication. Reading the homepage, browsing publications, and following links require no JavaScript.
 
 ## Scope
 
@@ -18,8 +18,8 @@ The site is intentionally lightweight: plain HTML/CSS/JavaScript with shared dat
   - `projects/index.html`
   - `notes/index.html`
 - Shared content/rendering:
-  - `assets/data/site-data.js` (research, ongoing topics, project metadata)
-  - `site-render.js` (navigation and section rendering)
+  - `assets/data/site-data.js` (publications, current research, projects, and editorial date)
+  - `tools/build-pages.mjs` (navigation, section lists, and homepage limits)
 
 ## Repository Layout (Brief)
 
@@ -28,12 +28,12 @@ The site is intentionally lightweight: plain HTML/CSS/JavaScript with shared dat
 ├── index.html
 ├── styles.css
 ├── site.js
-├── site-render.js
 ├── assets/
 │   ├── data/
 │   │   └── site-data.js
 │   ├── photo/
-│   └── research/
+│   ├── research/
+│   └── vendor/
 ├── selected/
 ├── ongoing/
 ├── projects/
@@ -44,8 +44,18 @@ The site is intentionally lightweight: plain HTML/CSS/JavaScript with shared dat
 │   └── README.md
 ├── kids/
 └── tools/
+    ├── build-site.mjs
+    ├── build-pages.mjs
     └── build-notes-index.mjs
 ```
+
+## Editing the Site
+
+Edit the biography in `index.html` and maintain the research and project lists in `assets/data/site-data.js`. The sections between paired `<!-- build:... -->` and `<!-- /build:... -->` comments are generated. Do not edit their contents by hand.
+
+Edit shared styles in `styles.css`. The build embeds this stylesheet in the homepage to avoid a separate request before first paint. Section pages link to the same file.
+
+From the repository root, run `node tools/build-site.mjs` (Node.js 20 or later, no package installation). This validates the notes and rebuilds the indexes, static pages, and sitemap. To refresh only research and project entries, `node tools/build-pages.mjs` is sufficient.
 
 ## Notes & Logs Workflow
 
@@ -53,15 +63,12 @@ The site is intentionally lightweight: plain HTML/CSS/JavaScript with shared dat
 2. In the `<head>`, define:
    - `<title>Note Title</title>`
    - `<meta name="note-date" content="YYYY-MM-DD" />`
-3. Validate the metadata and rebuild the index and sitemap:
-   - `node tools/validate-notes.mjs`
-   - `node tools/build-notes-index.mjs`
-   - `node tools/build-sitemap.mjs`
-4. Commit the note to `master`. Including the generated files publishes the note and its index together. Otherwise the workflow builds and commits the indexes after a relevant push. It also checks them every Monday at 03:30 Beijing time.
+3. Run `node tools/build-site.mjs` to preview the new entry locally.
+4. Commit the note to `master`. Including the generated files publishes the note and its listings together. Otherwise the workflow regenerates them after a relevant push. It also checks them every Monday at 03:30 Beijing time.
 
 For branch publishing, the expected Pages source is **Deploy from a branch / master / (root)**. After a new index commit, the workflow checks this setting and requests a Pages build for the updated branch. It does not change repository settings. An unchanged index produces neither a bot commit nor a build request. Other Pages sources need their own deployment process.
 
-The homepage displays the later of its editorial revision date and the latest indexed note's publication date. When revising the homepage, publications, projects or an existing note, update the `time[data-site-updated]` element in `index.html` if the change is significant. Visits and workflow runs do not advance this date.
+The homepage displays the later of its editorial revision date and the latest indexed note's publication date. For a substantive revision, update `editorialDate` in `assets/data/site-data.js`. Visits and workflow runs do not advance this date.
 
 ## Local Preview
 

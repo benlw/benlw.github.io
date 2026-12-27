@@ -10,32 +10,75 @@
     />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://5imcs.com/selected/" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    />
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/photo/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="../assets/photo/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/photo/apple-touch-icon.png" />
     <link rel="shortcut icon" href="../assets/photo/favicon-32x32.png" />
-    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../styles.css?v=7" />
   </head>
   <body>
     <div class="page-shell">
-      <nav class="site-nav" data-site-nav data-nav-context="sub" data-base="../"></nav>
+      <nav class="site-nav" data-site-nav data-nav-context="sub">
+        <!-- build:nav -->
+        <div class="nav-links">
+          <a href="../">Home</a>
+          <a href="../selected/" aria-current="page">Selected Research</a>
+          <a href="../ongoing/">Ongoing Research</a>
+          <a href="../projects/">My Projects</a>
+          <a href="../notes/">Notes &amp; Logs</a>
+        </div>
+        <!-- /build:nav -->
+      </nav>
 
       <header class="hero reveal">
         <h1>Selected Research</h1>
       </header>
 
       <section class="section reveal">
-        <div class="research-list" data-selected-research-list data-base="../"></div>
+        <div class="research-list" data-selected-research-list>
+          <!-- build:selected -->
+          <article class="research-card">
+            <div class="research-media">
+              <img src="../assets/research/constraint-integrator-comparison.webp" alt="Constraint realization based Hamel integrator comparison" loading="lazy" />
+            </div>
+            <div class="research-content">
+              <h3>Constraint Realization-Based Hamel Field Integrator for Geometrically Exact Euler-Bernoulli Beam Dynamics <span class="title-actions"><a class="title-link title-link-doi" href="https://doi.org/10.1002/nme.7603" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-link" aria-hidden="true"></i> DOI</a><a class="title-link title-link-note" href="../notes/2026-04-04-hamel-parallel-note.html"><i class="fa-regular fa-note-sticky" aria-hidden="true"></i> Note</a></span></h3>
+              <p class="research-meta"><a href="https://www.researchgate.net/profile/Benliang-Wang-3" target="_blank" rel="noopener noreferrer">Benliang Wang</a>, <a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=szJq95oAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" target="_blank" rel="noopener noreferrer">Donghua Shi</a>, <a href="https://www.researchgate.net/profile/Zhonggui-Yi?_tp=eyJjb250ZXh0Ijp7ImZpcnN0UGFnZSI6InByb2ZpbGUiLCJwYWdlIjoicHJvZmlsZSIsInBvc2l0aW9uIjoicGFnZUNvbnRlbnQifX0" target="_blank" rel="noopener noreferrer">Zhonggui Yi</a>. <strong>International Journal for Numerical Methods in Engineering, 2024, 126(1).</strong></p>
+              <p class="research-summary">The goal of this paper is to construct a fast, qualitatively accurate integrator for the geometrically exact Euler-Bernoulli beam and, more generally, for mechanical systems with distributed infinite-dimensional holonomic constraints.</p>
+            </div>
+          </article>
+          <article class="research-card">
+            <div class="research-media">
+              <img src="../assets/research/vms-integrator-comparison.webp" alt="Efficient Hamel integrator for vehicle-manipulator systems" loading="lazy" />
+            </div>
+            <div class="research-content">
+              <h3>Efficient Hamel&#39;s Integrator for Vehicle-Manipulator Systems <span class="title-actions"><a class="title-link title-link-doi" href="https://doi.org/10.1016/j.apm.2025.116708" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-link" aria-hidden="true"></i> DOI</a></span></h3>
+              <p class="research-meta"><a href="https://www.researchgate.net/profile/Benliang-Wang-3" target="_blank" rel="noopener noreferrer">Benliang Wang</a>, <a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=szJq95oAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" target="_blank" rel="noopener noreferrer">Donghua Shi</a>, Zhipeng An. <strong>Applied Mathematical Modelling, 2025.</strong></p>
+              <p class="research-summary">This work proposes a singularity-free formulation for vehicle-manipulator systems based on Hamel&#39;s formalism. By applying the Lagrange-d&#39;Alembert principle in this framework, unnecessary multipliers for velocity constraints are eliminated; an efficient variational integrator with a quasi-Newton solver then resolves discrete Hamel equations in linear complexity.</p>
+            </div>
+          </article>
+          <article class="research-card">
+            <div class="research-media">
+              <img src="../assets/research/curvature-sectional-map.webp" alt="Curvature shaping control visualization" loading="lazy" />
+            </div>
+            <div class="research-content">
+              <h3>Curvature Shaping Control of Nonlinear Mechanical Systems <span class="title-actions"><a class="title-link title-link-doi" href="https://www.sciengine.com/AMS/doi/10.1007/s10409-026-25168-x" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-link" aria-hidden="true"></i> DOI</a><a class="title-link title-link-code" href="https://github.com/benlw/curvature-shaping-control" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> Code</a><a class="title-link title-link-demo" href="../2024/index.html#curvature-shaping"><i class="fa-solid fa-circle-play" aria-hidden="true"></i> Demo</a></span></h3>
+              <p class="research-meta"><a href="https://www.researchgate.net/profile/Benliang-Wang-3" target="_blank" rel="noopener noreferrer">Benliang Wang</a>, <a href="https://www.lnu.edu.cn/info/15103/81019.htm" target="_blank" rel="noopener noreferrer">Yongxin Guo</a>, <a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=szJq95oAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" target="_blank" rel="noopener noreferrer">Donghua Shi</a>. <strong>Acta Mechanica Sinica, 2026.</strong></p>
+              <p class="research-summary">This work develops a curvature-shaping control law for nonlinear mechanical systems and provides a geometric interpretation of stabilization through curvature wells.</p>
+            </div>
+          </article>
+          <article class="research-card">
+            <div class="research-media">
+              <img src="../assets/research/geb_hinged_on_cart.webp" alt="Stabilization of a geometrically exact beam hinged on a cart" loading="lazy" />
+            </div>
+            <div class="research-content">
+              <h3>Stabilization of a Geometrically Exact Beam Hinged on a Cart: Controlled Lagrangian Method <span class="title-actions"><a class="title-link title-link-demo" href="../2024/index.html#beam-on-cart"><i class="fa-solid fa-circle-play" aria-hidden="true"></i> Demo</a></span></h3>
+              <p class="research-meta"><a href="https://www.researchgate.net/profile/Benliang-Wang-3" target="_blank" rel="noopener noreferrer">Benliang Wang</a>, <a href="https://scholar.google.com/citations?hl=zh-CN&amp;user=szJq95oAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" target="_blank" rel="noopener noreferrer">Donghua Shi</a>. <strong>To be Submitted.</strong></p>
+              <p class="research-summary">The paper introduces an infinite-dimensional version of the controlled Lagrangian method in Hamel&#39;s formalism for classical field theories to stabilize a geometrically exact beam hinged on a cart.</p>
+            </div>
+          </article>
+          <!-- /build:selected -->
+        </div>
       </section>
 
       <footer class="footer">
@@ -43,8 +86,6 @@
       </footer>
     </div>
 
-    <script src="../assets/data/site-data.js" defer></script>
-    <script src="../site-render.js" defer></script>
-    <script src="../site.js" defer></script>
+    <script src="../site.js?v=7" defer></script>
   </body>
 </html>

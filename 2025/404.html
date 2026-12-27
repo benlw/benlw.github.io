@@ -30,7 +30,17 @@
   </head>
 
   <body>
-    <nav class="site-nav" data-site-nav data-nav-context="sub" data-base="../"></nav>
+    <nav class="site-nav" data-site-nav data-nav-context="sub">
+      <!-- build:nav -->
+      <div class="nav-links">
+        <a href="../">Home</a>
+        <a href="../selected/">Selected Research</a>
+        <a href="../ongoing/">Ongoing Research</a>
+        <a href="../projects/">My Projects</a>
+        <a href="../notes/">Notes &amp; Logs</a>
+      </div>
+      <!-- /build:nav -->
+    </nav>
 
     <div class="container">
       <h1>404 - Page Not Found</h1>
@@ -52,7 +62,6 @@
       <p><a href="../" class="contact-link">Back to homepage</a></p>
     </footer>
 
-    <script src="../assets/data/site-data.js"></script>
-    <script src="../site-render.js"></script>
+    <script src="../site.js?v=7" defer></script>
   </body>
 </html>

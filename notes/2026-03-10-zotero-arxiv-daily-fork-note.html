@@ -191,6 +191,9 @@
         border: 1px solid #d9e3e8;
         border-radius: 10px;
       }
+      .table-scroll {
+        overflow-x: auto;
+      }
       .compact-table th:nth-child(1),
       .compact-table td:nth-child(1) {
         width: 19%;
@@ -321,6 +324,9 @@
         table {
           width: 100%;
           max-width: none;
+        }
+        table:not(.compact-table) code {
+          overflow-wrap: anywhere;
         }
         .tree-block {
           width: auto;
@@ -471,6 +477,7 @@
         </table>
 
         <h2>4. 主要修改</h2>
+        <div class="table-scroll" role="region" aria-label="主要修改" tabindex="0">
         <table class="compact-table">
           <thead>
             <tr>
@@ -536,6 +543,7 @@
             </tr>
           </tbody>
         </table>
+        </div>
 
         <h2>5. 结果</h2>
         <figure class="figure">

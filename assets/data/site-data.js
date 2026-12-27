@@ -1,4 +1,6 @@
-window.SITE_DATA = {
+module.exports = {
+  editorialDate: "2026-12-13",
+
   selectedResearch: [
     {
       title:

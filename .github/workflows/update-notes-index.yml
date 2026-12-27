@@ -5,14 +5,23 @@ on:
     branches:
       - master
     paths:
+      - "assets/data/site-data.js"
+      - "styles.css"
+      - "index.html"
+      - "selected/index.html"
+      - "ongoing/index.html"
+      - "projects/index.html"
+      - "2024/*.html"
+      - "2025/*.html"
       - "notes/**/*.html"
+      - "tools/build-site.mjs"
+      - "tools/build-pages.mjs"
       - "tools/build-notes-index.mjs"
       - "tools/validate-notes.mjs"
       - "tools/build-sitemap.mjs"
       - "tools/test-site-build.mjs"
       - ".github/workflows/update-notes-index.yml"
       - "CNAME"
-      - "!notes/index.html"
       - "!notes/_template.html"
   schedule:
     # Sunday 19:30 UTC = Monday 03:30 in Beijing.
@@ -45,24 +54,27 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Validate and rebuild notes index
+      - name: Validate notes and rebuild static pages
         run: |
           node --test tools/test-site-build.mjs
-          node tools/validate-notes.mjs
-          node tools/build-notes-index.mjs
-          node tools/build-sitemap.mjs
+          node tools/build-site.mjs
 
       - name: Commit and push if changed
         id: commit
         run: |
-          if git diff --quiet -- notes/notes-index.json notes/notes-index.js sitemap.xml robots.txt; then
-            echo "No changes in index artifacts"
+          outputs=(
+            index.html selected/index.html ongoing/index.html projects/index.html notes/index.html
+            2024/index.html 2024/404.html 2025/index.html 2025/404.html
+            notes/notes-index.json notes/notes-index.js sitemap.xml robots.txt
+          )
+          git add -- "${outputs[@]}"
+          if git diff --cached --quiet; then
+            echo "No changes to generated pages or indexes"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add notes/notes-index.json notes/notes-index.js sitemap.xml robots.txt
-          git commit -m "Auto-update notes index and sitemap"
+          git commit -m "Refresh static pages, notes index and sitemap"
           git push
           echo "changed=true" >> "$GITHUB_OUTPUT"
 

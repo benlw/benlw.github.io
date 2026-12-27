@@ -10,32 +10,37 @@
     />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://5imcs.com/projects/" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    />
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/photo/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="../assets/photo/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/photo/apple-touch-icon.png" />
     <link rel="shortcut icon" href="../assets/photo/favicon-32x32.png" />
-    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../styles.css?v=7" />
   </head>
   <body>
     <div class="page-shell">
-      <nav class="site-nav" data-site-nav data-nav-context="sub" data-base="../"></nav>
+      <nav class="site-nav" data-site-nav data-nav-context="sub">
+        <!-- build:nav -->
+        <div class="nav-links">
+          <a href="../">Home</a>
+          <a href="../selected/">Selected Research</a>
+          <a href="../ongoing/">Ongoing Research</a>
+          <a href="../projects/" aria-current="page">My Projects</a>
+          <a href="../notes/">Notes &amp; Logs</a>
+        </div>
+        <!-- /build:nav -->
+      </nav>
 
       <header class="hero reveal">
         <h1>My Projects</h1>
       </header>
 
       <section class="section reveal">
-        <ul class="outline-list" data-project-list data-base="../"></ul>
+        <ul class="outline-list" data-project-list>
+          <!-- build:projects -->
+          <li><span class="outline-title">PaperNote AI Workspace.</span> AI workspace for faster academic paper understanding. <a class="project-link project-link-netlify" href="https://note.5imcs.com/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-netlify"></i> Live on Netlify</a></li>
+          <li><span class="outline-title">Kids Learning Suite.</span> Child-focused learning mini projects with simple interaction and creativity-oriented tasks, hosted in the <a class="project-link" href="https://github.com/benlw/benlw.github.io/tree/master/kids" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> kids directory</a>. <span class="mini-links"><a href="../kids/curiosity/index.html" target="_blank" rel="noopener noreferrer">Curiosity</a><a href="../kids/draw/index.html" target="_blank" rel="noopener noreferrer">Draw</a><a href="../kids/write/index.html" target="_blank" rel="noopener noreferrer">Write</a><a href="../kids/math/index.html" target="_blank" rel="noopener noreferrer">Math</a></span></li>
+          <!-- /build:projects -->
+        </ul>
         <div class="heatmap-block" data-heatmap>
           <p class="heatmap-title"><i class="fa-brands fa-github"></i> GitHub Contribution Heatmap</p>
           <div class="heatmap-scroll">
@@ -44,6 +49,9 @@
                 src="https://ghchart.rshah.org/benlw"
                 alt="GitHub contribution heatmap for benlw"
                 loading="lazy"
+                width="663"
+                height="104"
+                fetchpriority="low"
                 data-heatmap-img
               />
             </a>
@@ -62,8 +70,6 @@
       </footer>
     </div>
 
-    <script src="../assets/data/site-data.js" defer></script>
-    <script src="../site-render.js" defer></script>
-    <script src="../site.js" defer></script>
+    <script src="../site.js?v=7" defer></script>
   </body>
 </html>

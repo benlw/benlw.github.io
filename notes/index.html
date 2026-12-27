@@ -10,32 +10,32 @@
     />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://5imcs.com/notes/" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    />
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/photo/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="../assets/photo/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/photo/apple-touch-icon.png" />
     <link rel="shortcut icon" href="../assets/photo/favicon-32x32.png" />
-    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../styles.css?v=7" />
   </head>
   <body>
     <div class="page-shell">
-      <nav class="site-nav" data-site-nav data-nav-context="sub" data-base="../"></nav>
+      <nav class="site-nav" data-site-nav data-nav-context="sub">
+        <!-- build:nav -->
+        <div class="nav-links">
+          <a href="../">Home</a>
+          <a href="../selected/">Selected Research</a>
+          <a href="../ongoing/">Ongoing Research</a>
+          <a href="../projects/">My Projects</a>
+          <a href="../notes/" aria-current="page">Notes &amp; Logs</a>
+        </div>
+        <!-- /build:nav -->
+      </nav>
 
       <header class="hero reveal">
         <h1>Notes & Logs</h1>
       </header>
 
       <section class="section reveal">
-        <div class="notes-filter">
+        <div class="notes-filter" hidden>
           <label for="notes-query" class="notes-filter-label">Search notes</label>
           <input
             id="notes-query"
@@ -46,15 +46,20 @@
           />
           <p class="notes-filter-meta" data-notes-filter-meta aria-live="polite"></p>
         </div>
-        <ul
-          class="outline-list notes-list"
-          data-notes-list
-          data-base="../"
-          data-source="notes/notes-index.json"
-          data-filter-input="#notes-query"
-          data-filter-meta="[data-notes-filter-meta]"
-          data-filter-param="q"
-        ></ul>
+        <ul class="outline-list notes-list" data-notes-list>
+          <!-- build:notes -->
+          <li class="note-row" data-tags="robotics dynamics control optimal-control reactive-planning inverse-kinematics"><span class="outline-date">2021-01-01</span><a class="note-title" href="../notes/2021-01-01-pre-2021-robotics-dynamics-control-archive.html">机器人动力学与控制研究记录</a><span class="note-pin note-pin-inline" aria-label="Pinned note">Pinned</span></li>
+          <li class="note-row" data-tags="hamel-integrator shell-dynamics parallel-computing numerical-methods"><span class="outline-date">2026-11-24</span><a class="note-title" href="../notes/2026-11-24-hamel-shell-dynamics.html">A parallel staggered Hamel field integrator for geometrically exact shell dynamics</a></li>
+          <li class="note-row" data-tags="cloudflare wrangler workers email pastebin image-hosting self-hosted"><span class="outline-date">2026-06-02</span><a class="note-title" href="../notes/2026-06-02-cloudflare-wrangler-subdomain-tools-note.html">Cloudflare Wrangler 实战：工具站的部署与维护</a></li>
+          <li class="note-row" data-tags="hamel-integrator euler-bernoulli beam-dynamics animation numerical-methods"><span class="outline-date">2026-04-04</span><a class="note-title" href="../notes/2026-04-04-hamel-parallel-note.html">几何精确 Euler-Bernoulli 梁的 Hamel 场积分子（并行计算）</a></li>
+          <li class="note-row" data-tags="phd-thesis thesis-writing milestone pre-defense blind-review"><span class="outline-date">2026-03-31</span><a class="note-title" href="../notes/2026-03-31-thesis-milestone-note.html">致谢页之外</a></li>
+          <li class="note-row" data-tags="zotero arxiv github-actions workflow llm email research-automation"><span class="outline-date">2026-03-10</span><a class="note-title" href="../notes/2026-03-10-zotero-arxiv-daily-fork-note.html">zotero-arxiv-daily：fork 与工作流梳理</a></li>
+          <li class="note-row" data-tags="density-control swarm wasserstein nonholonomic paper-note"><span class="outline-date">2026-03-06</span><a class="note-title" href="../notes/2026-03-06-swarm-density-control-note.html">集群密度控制：Wasserstein 跟踪与非完整系统镇定</a></li>
+          <li class="note-row" data-tags="variety-show viewing-note archive bilibili games"><span class="outline-date">2026-03-01</span><a class="note-title" href="../notes/2026-03-01-xiayige-shei-viewing-archive.html">《下一个是谁》观影档案：游戏与规则索引</a></li>
+          <li class="note-row" data-tags="notes workflow github-actions sitemap automation"><span class="outline-date">2026-02-19</span><a class="note-title" href="../notes/2026-02-19-notes-index-auto-update-guide.html">Notes &amp; Logs 自动更新教程（GitHub Actions）</a></li>
+          <li class="note-row" data-tags="geometric-ml structure-preserving hnn sympnet pinn review"><span class="outline-date">2025-09-24</span><a class="note-title" href="../notes/2025-09-24-structure-preserving-neural-networks-geometric-ml-note.html">Structure-Preserving Neural Networks for Geometric Machine Learning（调研）</a></li>
+          <!-- /build:notes -->
+        </ul>
       </section>
 
       <section class="section reveal">
@@ -82,10 +87,8 @@
       </footer>
     </div>
 
-    <script src="../assets/data/site-data.js" defer></script>
-    <script src="../notes/notes-index.js" defer></script>
-    <script src="../site-render.js" defer></script>
-    <script src="../site.js" defer></script>
+    <script src="filter.js" defer></script>
+    <script src="../site.js?v=7" defer></script>
     <script src="../assets/js/giscus-lazy.js" defer></script>
   </body>
 </html>

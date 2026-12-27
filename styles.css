@@ -1,3 +1,49 @@
+/* Local Latin faces and the ten icons used by the site. See assets/fonts/. */
+@font-face {
+  font-family: "Manrope";
+  src: url("assets/fonts/manrope-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("assets/fonts/newsreader-latin-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Site Symbols";
+  src: url("assets/fonts/site-symbols.woff2") format("woff2");
+  font-display: block;
+}
+
+.fa-solid, .fa-regular, .fa-brands {
+  display: inline-block;
+  font: normal 1em/1 "Site Symbols";
+  -webkit-font-smoothing: antialiased;
+}
+
+.fa-folder-open::before { content: "\f07c"; }
+.fa-github::before { content: "\f09b"; }
+.fa-link::before { content: "\f0c1"; }
+.fa-envelope::before { content: "\f0e0"; }
+.fa-circle-play::before { content: "\f144"; }
+.fa-weixin::before { content: "\f1d7"; }
+.fa-note-sticky::before { content: "\f249"; }
+.fa-telegram::before { content: "\f2c6"; }
+.fa-comment-dots::before { content: "\f4ad"; }
+.fa-researchgate::before { content: "\f4f8"; }
+
+/* Netlify is not in Font Awesome Free 6.5.2. */
+.fa-netlify {
+  width: 1em;
+  height: 1em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11 0h2v6.3h-2zM11 17.7h2V24h-2zM0 11h6v2H0zM16.5 11H24v2h-7.5zM3 4.5 4.5 3 9 7.5 7.5 9zM3 19.5 7.5 15 9 16.5 4.5 21zM8 8.7h2.3v.8c.5-.7 1.3-1 2.2-1 1.9 0 2.9 1.2 2.9 3.2v3.8H13V12c0-1-.4-1.5-1.3-1.5-.9 0-1.4.6-1.4 1.6v3.4H8z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
 :root {
   --bg: #f7f8f5;
   --surface: #ffffff;
@@ -221,6 +267,13 @@ body {
   align-self: center;
   font-size: 0.86rem;
   line-height: 1.45;
+}
+
+/* Keep the initial ID within the space of the copy button. */
+.social-link-button[hidden] + .copy-status {
+  max-width: 5.75rem;
+  font-size: 0.77rem;
+  line-height: 1.2;
 }
 
 :where(button:not([hidden])) + .copy-status:not(:empty) {
@@ -463,6 +516,11 @@ body {
   gap: 0.38rem;
 }
 
+.notes-filter[hidden],
+.notes-list li.note-row[hidden] {
+  display: none;
+}
+
 .notes-filter-label {
   font-size: 0.84rem;
   color: #5b6c79;
@@ -692,6 +750,10 @@ body {
 }
 
 @media (max-width: 640px) {
+  .site-nav:empty::before {
+    height: 40px;
+  }
+
   .page-shell {
     padding: 0 0.88rem 2.1rem;
   }
