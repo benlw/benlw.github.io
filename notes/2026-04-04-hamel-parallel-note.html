@@ -95,15 +95,48 @@
         margin: 0;
       }
       .figure {
-        margin: 0.8rem 0 0.55rem;
-      }
-      .figure img {
-        display: block;
-        width: 100%;
         max-width: 720px;
-        margin: 0 auto;
+        margin: 0.8rem auto 0.55rem;
+      }
+      .animation-frame {
+        position: relative;
         border: 1px solid #d9e3e8;
         border-radius: 10px;
+        overflow: hidden;
+      }
+      .animation-frame img, .animation-frame video {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .animation-frame .motion {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+      }
+      .animation-frame .motion.ready { opacity: 1; }
+      .animation-tools {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+        margin-top: 0.55rem;
+        font-size: 0.85rem;
+      }
+      .animation-tools button, .animation-tools a { color: #1b5e7a; }
+      .animation-tools button {
+        padding: 0.32rem 0.75rem;
+        border: 1px solid #c9dce4;
+        border-radius: 1rem;
+        font: inherit;
+        background: #f6fafb;
+        cursor: pointer;
+      }
+      .animation-tools button:is(:hover, :focus-visible) { border-color: #5085a0; }
+      .animation-tools button[aria-disabled="true"] { opacity: 0.6; cursor: default; }
+      @media print {
+        .animation-tools, .animation-frame .motion { display: none; }
       }
       .figure figcaption {
         margin-top: 0.4rem;
@@ -289,10 +322,18 @@
 
         <h2>2. 动画</h2>
         <figure class="figure">
-          <img
-            src="media/2026-04-04-hamel-field-integrator/hamel-parallel.gif"
-            alt="Hamel 场积分子在交错网格上的并行计算结构动画"
-          />
+          <div class="animation-frame" id="hamel-view" data-video="media/2026-04-04-hamel-field-integrator/hamel-parallel.mp4">
+            <img
+              src="media/2026-04-04-hamel-field-integrator/hamel-parallel.webp"
+              width="1440" height="810" loading="lazy"
+              alt="Hamel 场积分子在交错网格上的并行计算结构动画"
+            />
+          </div>
+          <div class="animation-tools">
+            <button type="button" aria-controls="hamel-view" aria-live="polite" hidden>开始动画</button>
+            <button type="button" aria-controls="hamel-view" aria-keyshortcuts="ArrowRight" hidden>下一步</button>
+            <a href="media/2026-04-04-hamel-field-integrator/hamel-parallel.gif" target="_blank" rel="noopener">原始 GIF</a>
+          </div>
           <figcaption>
             单步推进被拆成 $\zeta$ 层与 $\gamma$ 层两次并行更新。
           </figcaption>
@@ -321,6 +362,7 @@
         ></div>
       </div>
     </main>
+    <script src="hamel-parallel.js" defer></script>
     <script src="notes-index.js" defer></script>
     <script src="note-related.js" defer></script>
     <script src="../assets/js/giscus-lazy.js" defer></script>

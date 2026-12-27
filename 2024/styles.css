@@ -1,222 +1,157 @@
+@font-face {
+  font-family: "Manrope";
+  src: url("../assets/fonts/manrope-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("../assets/fonts/newsreader-latin-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
 body {
-  font-family: "Manrope", "Arial", sans-serif;
   margin: 0;
-  padding: 0;
-  background-color: #ffffff;
-  /* White background */
-  color: #333;
-  line-height: 1.6;
+  font: 1rem/1.65 "Manrope", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: var(--surface);
 }
 
-header,
-footer {
-  background-color: #ffffff;
-  padding: 20px 10%;
-  text-align: center;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-  /* Lighter shadow for a softer look */
+header, main, footer {
+  width: min(90%, 56rem);
+  margin-inline: auto;
 }
 
-main {
-  padding: 20px 10%;
-  text-align: center;
-  /* Center aligns all content for a more structured look */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1.5rem;
+  padding-block: 1.65rem 0.9rem;
+  border-bottom: 1px solid var(--line);
 }
 
-h1,
-h2 {
-  font-family: "Newsreader", "Georgia", serif;
-  color: #0056b3;
-  margin: 10px 0;
-  /* Reduced margin for a tighter, cleaner header */
-  text-align: left;
-  /* Titles aligned left */
-}
-
-table {
-  width: 90%;
-  max-width: 960px;
-  /* Adjust as needed */
-  margin: 20px auto;
-  /* Center the table */
-  border-collapse: collapse;
-}
-
-td {
-  vertical-align: top;
-  padding: 10px 20px;
-  /* Added horizontal padding for spacing */
-}
-
-.video-container video {
-  width: 60%;
-  /* Set video width to 60% within its container */
-  height: auto;
-}
-
-.image-container img {
-  width: 90%;
-  /* Set image width to 100% within its container */
-  height: auto;
-}
-
-.video-container,
-.image-container {
+h1, h2 {
+  font: 700 2rem/1.18 "Newsreader", Georgia, serif;
   margin: 0;
-  /* Remove margin for table alignment */
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-
-.video-description,
-.image-description {
-  /* width: 42%; 
-    text-align: left; 
-    padding-left: 20px; 
-    font-size: 1.0em; */
-  width: 42%;
-  /* 宽度调整为42%，以适应旁边的图片或视频 */
-  text-align: left;
-  /* 文本两端对齐，增强学术文章的格式规范性 */
-  padding-left: 20px;
-  /* 在描述和视频或图片之间增加20px的间距 */
-  font-size: 16px;
-  /* 设置适中的字号以提高可读性 */
-  font-family: "Newsreader", "Times New Roman", Times, serif;
-  /* 使用'Times New Roman'字体，常用于学术文档 */
-  line-height: 1.6;
-  /* 行高设置为1.6，增强文本的可读性和舒适性 */
-  margin-bottom: 20px;
-  /* 每个描述块之后增加空间，分隔清晰 */
-}
-
-footer {
-  font-size: 0.9em;
-  color: #666;
-}
-
-.social-links a {
-  margin: 0 10px;
-  font-size: 24px;
-  color: #0056b3;
-  /* 标题颜色 */
-  transition: transform 0.3s ease;
-  /* 添加过渡效果 */
-}
-
-.social-links a:hover {
-  transform: scale(1.1);
-  /* 鼠标悬停时放大图标到原来的1.1倍 */
+  text-wrap: balance;
 }
 
 .intro-text {
-  max-width: 750px;
-  /* Restricts paragraph width for optimal reading */
-  font-size: 1.1em;
-  line-height: 1.8;
-  text-align: left;
-  /* Text aligned left for descriptions */
-}
-
-@media (max-width: 768px) {
-  header,
-  footer {
-    padding: 10px 5%;
-  }
-
-  main {
-    padding: 10px 5%;
-  }
-
-  .video-container video,
-  .image-container img {
-    width: 80%;
-    /* Adjust width to 80% */
-    height: auto;
-    /* Adjust height automatically */
-    margin: 0 auto;
-    /* Center the video */
-  }
-
-  td {
-    display: block;
-    /* Stack layout on small screens */
-    padding: 10px 0;
-    /* Adjust padding for stacking */
-  }
-
-  .video-container,
-  .image-container {
-    width: 100%;
-    /* Full width on smaller screens */
-  }
-
-  .video-description,
-  .image-description {
-    width: 100%;
-    /* Full width on smaller screens */
-    padding-left: 0;
-    /* Remove padding for small screens */
-    padding-top: 10px;
-    /* Spacing above description */
-    font-family: "Times New Roman", Times, serif;
-  }
-
-  table,
-  td {
-    width: 100%;
-    font-size: smaller;
-  }
-
-  mjx-container {
-    font-size: 90% !important;
-  }
-
-  .math-container {
-    font-size: 86%;
-  }
-}
-
-.image-container img {
-  display: block;
-  /* 使得图片始终按块级元素处理，自然居中 */
-  margin-left: auto;
-  /* 左右自动边距 */
-  margin-right: auto;
-}
-
-.contact-link {
-  text-decoration: none;
-  /* 移除下划线 */
-  color: inherit;
-  /* 链接颜色和周围文本保持一致 */
-}
-
-.contact-link:hover,
-.contact-link:focus {
-  text-decoration: underline;
-  /* 鼠标悬停或聚焦时添加下划线，可选 */
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--ink-muted);
 }
 
 main section[id] {
-  scroll-margin-top: calc(var(--nav-height, 3.75rem) + 0.65rem);
+  padding-block: 1.4rem;
+  scroll-margin-top: var(--nav-height, 3.75rem);
 }
+
+main section + section { border-top: 1px solid var(--line); }
+
+h2 {
+  font-size: clamp(1.3rem, 3vw, 1.55rem);
+  color: var(--brand);
+}
+
+.control-law p { margin: 0.6rem 0; }
+.control-law strong { font-weight: 600; }
+.control-law a { color: var(--brand); }
+
+/* MathJax sizes the equation and its number from the outer container's em. */
+main mjx-container[jax="CHTML"] { font-size: 100% !important; }
+.control-law mjx-container[jax="CHTML"][display="true"] {
+  font-size: clamp(0.9rem, 4.2vw, 1rem) !important;
+  overflow: visible;
+  margin: 0.65em 0 !important;
+}
+.control-law [id^="mjx-eqn:"] {
+  scroll-margin-top: calc(var(--nav-height, 3.75rem) + 0.8rem);
+}
+
+.simulations {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+  margin-top: 1.25rem;
+  --plot-height: clamp(14rem, 30vw, 17rem);
+}
+
+#beam-on-cart .simulations { --plot-height: clamp(16rem, 36vw, 21rem); }
+
+figure { margin: 0; min-width: 0; }
 
 .demo-preview {
-  display: block;
-  color: #0056a3;
-  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  color: var(--brand);
+  text-decoration: none;
 }
 
-.demo-preview span, .demo-original { font-size: 0.9rem; }
-.demo-status { margin: 0; color: var(--ink-muted); font-size: 0.9rem; }
+.demo-preview img {
+  display: block;
+  width: 100%;
+  height: var(--plot-height);
+  object-fit: contain;
+}
+
+.demo-preview span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid #c9dce4;
+  border-radius: 1rem;
+  background: #f6fafb;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.demo-preview span::before {
+  content: "";
+  border-block: 0.34em solid transparent;
+  border-left: 0.54em solid currentColor;
+}
+
+.demo-preview:is(:hover, :focus-visible) span {
+  border-color: #5085a0;
+  background: #eaf4f7;
+}
+
+figcaption { margin-top: 0.75rem; font-size: 0.95rem; }
+figcaption p { margin: 0; }
+figcaption p + p {
+  margin-top: 0.35rem;
+  color: var(--ink-muted);
+  font: 1rem/1.5 Georgia, "Times New Roman", serif;
+}
+
+@media (max-width: 639px) {
+  header { padding-block: 1rem 0.75rem; }
+  h1 { font-size: 1.8rem; }
+  main section[id] { padding-block: 1.1rem; }
+  .simulations {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    --plot-height: min(62vw, 16rem);
+  }
+  #beam-on-cart .simulations { --plot-height: min(85vw, 20rem); }
+  .demo-preview span { min-height: 1.5rem; }
+}
 
 .demo-player {
-  width: min(58rem, 92vw);
+  width: min(58rem, 94vw);
   max-height: 92vh;
+  max-height: 92dvh;
   box-sizing: border-box;
   border: 0;
-  padding: 1rem;
-  color: #233746;
+  border-radius: 0.8rem;
+  padding: clamp(0.65rem, 2vw, 1rem);
+  color: var(--ink);
   text-align: left;
 }
 
@@ -224,19 +159,47 @@ main section[id] {
 .demo-player::backdrop { background: rgba(16, 29, 39, 0.76); }
 .demo-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .demo-heading form { margin: 0; }
-.demo-heading button { padding: 0.4rem 0.8rem; cursor: pointer; }
-.demo-player video {
-  display: block;
+.demo-player button {
+  font: inherit;
+  font-size: 0.84rem;
+  padding: 0.32rem 0.72rem;
+  color: var(--brand);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #f6fafb;
+  cursor: pointer;
+}
+.demo-player button:hover { background: #eaf4f7; }
+.demo-stage {
+  position: relative;
   width: 100%;
   max-height: 68vh;
-  margin: 0.6rem 0;
-  background: #fff;
+  max-height: min(68dvh, max(8rem, 92dvh - 10rem));
+  margin-block: 0.7rem;
+  background: white center / contain no-repeat;
 }
-
-.bordered {
-  border: 1px solid #000;
-  /* 边框 */
-  padding: 4px;
+.demo-stage video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: white;
+}
+.demo-stage.is-pending video { opacity: 0; pointer-events: none; }
+.demo-tools, .demo-feedback {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+.demo-feedback { margin-right: auto; min-height: 1.6rem; }
+.demo-tools a { color: var(--brand); text-underline-offset: 0.18em; }
+@media (max-width: 540px) {
+  .demo-heading { font-size: 0.9rem; }
+  .demo-tools { flex-wrap: wrap; row-gap: 0.1rem; }
+  .demo-feedback { flex-basis: 100%; }
 }
 
 .mirror-list {
@@ -260,11 +223,13 @@ main section[id] {
   text-decoration: underline;
 }
 
-.comment-wrapper {
-  /* max-width: 640px; */
-  margin: 60px auto;
-  padding: 20px;
-  background-color: #fdfdfd;
-  border: 1px solid #eaeaea;
-  border-radius: 8px;
+.comment-wrapper { padding-top: 1rem; border-top: 1px solid var(--line); }
+footer { padding-block: 1rem; font-size: 0.9rem; text-align: center; }
+.contact-link { color: var(--brand); }
+
+@media print {
+  header, main, footer { width: 100%; }
+  .site-nav, .demo-preview span, .comment-wrapper, footer { display: none; }
+  figure { break-inside: avoid; }
+  .simulations, #beam-on-cart .simulations { --plot-height: 54mm; }
 }

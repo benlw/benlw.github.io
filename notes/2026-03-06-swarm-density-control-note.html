@@ -155,11 +155,12 @@
         background: #f8fbfc;
       }
       .figure {
-        width: 52%;
+        width: min(100%, 28rem);
         margin: 0.85rem auto;
       }
       .figure img {
         display: block;
+        box-sizing: border-box;
         width: 100%;
         height: auto;
         border: 1px solid #d5e0e5;
@@ -172,14 +173,14 @@
         font-size: 0.86rem;
       }
       .figure-triplet {
-        width: 78%;
+        width: min(100%, 45rem);
         margin: 0.85rem auto;
-        display: flex;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 0.6rem;
-        justify-content: space-between;
       }
       .figure-triplet .figure {
-        width: calc(33.333% - 0.4rem);
+        width: 100%;
         margin: 0;
       }
       .cite {
@@ -238,19 +239,12 @@
         padding-top: 1rem;
         border-top: 1px solid #d9e3e8;
       }
-      @media (max-width: 760px) {
-        .figure,
-        .figure-triplet {
-          width: 100%;
-        }
-        .figure-triplet {
-          flex-direction: column;
-        }
-        .figure-triplet .figure {
-          width: 100%;
-        }
-      }
       @media (max-width: 640px) {
+        .figure-triplet {
+          max-width: 20rem;
+          grid-template-columns: minmax(0, 1fr);
+          gap: 1rem;
+        }
         article ol {
           padding-inline-start: 0.25rem;
         }
@@ -336,6 +330,7 @@
         <figure class="figure">
           <img
             src="media/2026-03-11-swarm-density-control/math-model-drawing.webp"
+            width="1014" height="397"
             alt="P1 建模示意：当前集群密度、目标密度与控制变量之间的关系"
           />
           <figcaption>
@@ -367,6 +362,7 @@
         <figure class="figure">
           <img
             src="media/2026-03-11-swarm-density-control/riemannian-submersion.webp"
+            width="1192" height="423"
             alt="P1 的几何桥梁示意：映射空间与 Wasserstein 流形之间的投影关系"
           />
           <figcaption>
@@ -398,6 +394,7 @@
           <figure class="figure">
             <img
               src="media/2026-03-11-swarm-density-control/heisen-initial.webp"
+              width="1120" height="840"
               alt="P2 Brockett 积分子示例中的初始分布"
             />
             <figcaption>P2 仿真：Brockett 积分子下的初始集群分布。</figcaption>
@@ -405,6 +402,7 @@
           <figure class="figure">
             <img
               src="media/2026-03-11-swarm-density-control/heisen-steady.webp"
+              width="1120" height="840"
               alt="P2 Brockett 积分子示例中的后期分布"
             />
             <figcaption>P2 仿真：后期时刻分布，逐步收敛到目标形态。</figcaption>
@@ -412,6 +410,7 @@
           <figure class="figure">
             <img
               src="media/2026-03-11-swarm-density-control/l1-error.webp"
+              width="1120" height="840"
               alt="P2 的 L1 误差演化曲线"
             />
             <figcaption>P2 的 $L^1$ 误差曲线，显示全局渐近收敛趋势。</figcaption>
