@@ -796,10 +796,14 @@ body {
 }
 
 .activity [data-level="0"] { background: #eaf0f2; }
-.activity [data-level="1"] { background: #b8dce0; }
-.activity [data-level="2"] { background: #72b5c1; }
-.activity [data-level="3"] { background: #39889c; }
-.activity [data-level="4"] { background: #19576d; }
+.activity [data-level="1"] { background: #b1dfd4; }
+.activity [data-level="2"] { background: #68b7bb; }
+.activity [data-level="3"] { background: #337e9d; }
+.activity [data-level="4"] { background: #1e455f; }
+
+.activity [data-level]:not([data-level="0"]) {
+  box-shadow: inset 0 0 0 1px rgb(23 43 57 / 20%);
+}
 
 .activity-cells .is-current,
 .activity-calendar:focus-visible {
