@@ -8,14 +8,20 @@ const source = await read("media/swarm/trajectories.js");
 const example = await read("media/swarm/example.js");
 const note = await read("2026-12-31-cooperative-encirclement.html");
 const initial = note.match(/id="initial-state">(.+?)<\/script>/)[1];
+const loader = new URL(note.match(/src="(media\/swarm\/trajectories\.js[^"]*)"/)[1], "https://example.org/notes/");
 
 function client(fetch) {
   const window = { ReadableStream };
   const document = {
-    currentScript: { src: "https://example.org/trajectories.js" },
+    currentScript: { src: loader.href },
     getElementById: () => ({ textContent: initial }),
     createElement: () => ({ remove() {} }),
     head: { append(script) {
+      const replay = new URL(script.src);
+      assert.ok(loader.searchParams.get("v"));
+      assert.equal(replay.searchParams.get("v"), loader.searchParams.get("v"));
+      const {mode, seed} = JSON.parse(initial);
+      assert.equal(replay.searchParams.get("scene"), `${mode}-${seed}`);
       runInNewContext(example, { window });
       script.onload();
     } },
