@@ -4,22 +4,13 @@
 <meta charset="utf-8"><meta name="author" content="Benliang_W">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src https://swarm-demo-compute.vercel.app; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src https://api.5imcs.com; base-uri 'none'; form-action 'none'">
 <title>无人艇协同围捕 · 交互仿真</title>
-<link rel="stylesheet" href="style.css">
-<script src="chart.js" defer></script><script src="app.js" defer></script>
+<link rel="stylesheet" href="style.css?v=76">
+<script src="chart.js" defer></script><script src="app.js?v=76" defer></script>
 </head>
 <body>
-<dialog id="login" aria-labelledby="loginTitle">
-  <form id="access" autocomplete="off">
-    <h2 id="loginTitle">无人艇协同围捕</h2>
-    <p id="message" role="status"></p>
-    <input type="password" id="pass" placeholder="演示访问码" aria-label="演示访问码" autocomplete="off" required maxlength="128">
-    <button type="submit">进入演示</button>
-  </form>
-</dialog>
-
-<header><h1>无人艇协同围捕</h1><button id="logout">退出演示</button></header>
+<header><h1>无人艇协同围捕</h1><span>交互仿真　/　5–12 艘</span></header>
 <main>
 <section>
 <div class="sea">

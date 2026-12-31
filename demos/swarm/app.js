@@ -12,51 +12,23 @@ function buttons(){
   $('play').textContent=busy?'计算中…':!clip?'开始仿真':playing?'暂停':at>=clip.duration?'重新播放':'继续播放';
   $('back').disabled=$('seek').disabled=busy||!clip;
 }
-/* Author Benliang_W. A temporary access code stays in page memory. */
-const endpoint="https://swarm-demo-compute.vercel.app/api/sim";
-let access='';
-const login=$('login'),field=$('pass'),note=$('message');
-function showLogin(text){
-  access='';note.textContent=text;field.value='';
-  if(!login.open)login.showModal();
-  field.focus();
-}
+/* Author Benliang_W. Public demonstration. Only scene requests and rendered poses. */
+const endpoint="https://api.5imcs.com/api/sim";
 async function request(path,body){
   let res;
   try{
     res=await fetch(endpoint,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',
       referrerPolicy:'no-referrer',redirect:'error',
-      headers:{'Content-Type':'application/json','Authorization':'Bearer '+access},
-      body:JSON.stringify({op:path.slice(1),input:body})});
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({op:path.slice(1),input:body}),
+      signal:AbortSignal.timeout(25000)});
   }catch{
-    const msg='无法连接演示服务，请稍后重试。';
-    if(!cfg)showLogin(msg);
-    throw Error(msg);
+    throw Error('无法连接仿真服务。请稍后点击「随机初态」重试。');
   }
+  if(res.status===429)throw Error('当前请求较多，请稍等一分钟再试。');
   const result=await res.json().catch(()=>null);
-  if(!res.ok||!result){
-    const msg=result?.error||(res.status===429?'请求频繁，请稍候重试。':'演示服务暂时不可用。');
-    if(!cfg||res.status===401)showLogin(msg);
-    throw Error(msg);
-  }
+  if(!res.ok||!result)throw Error(result?.error||'演示服务暂时不可用，请稍后重试。');
   return result;
-}
-function initAccess(){
-  login.addEventListener('cancel',event=>event.preventDefault());
-  $('access').onsubmit=event=>{
-    event.preventDefault();
-    if(busy)return;
-    access=field.value.trim();
-    field.value='';login.close();
-    if(!cfg)scene(73012);
-    else hint('请重新开始仿真。');
-  };
-  $('logout').onclick=()=>{
-    if(busy)return;
-    if(cfg)reset();
-    showLogin('已退出。请输入本次演示的访问码。');
-  };
-  showLogin('请输入报告人提供的本次访问码。');
 }
 
 const selected=()=>Number($('who').value);
@@ -162,4 +134,4 @@ $('play').onclick=async()=>{
   playing=!playing;buttons();stamp=performance.now();draw();if(playing)schedule();
 };
 new ResizeObserver(()=>draw()).observe($('map'));
-initAccess();
+scene(73012);

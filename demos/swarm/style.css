@@ -28,11 +28,3 @@ header{margin:14px 0}header span{font-size:0}header span:after{content:"交互�
 aside{display:block;padding:15px}.bar{gap:6px;padding:10px;flex-wrap:wrap}.bar input{flex-basis:100%;margin:0;min-height:20px}
 .bar button{flex:1;padding:7px 3px}.bar select{width:70px}#pose,p{margin-top:15px}.hud{font-size:13px}
 }
-
-#login{padding:26px;border-radius:14px;background:var(--surface);color:#eff7fb;border:1px solid var(--border);width:min(390px,90vw)}
-#login::backdrop{background:#06141eed}
-#login h2{margin:0;font-size:22px}
-#login input,#login button{display:block;width:100%;margin-top:14px}
-#login button{background:var(--mint);color:#00261f;font-weight:650}
-#login button:focus-visible{outline-offset:3px}
-#logout{font-size:13px;color:var(--sub);min-height:32px;padding:5px 14px}
