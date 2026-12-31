@@ -161,7 +161,7 @@ module.exports = {
         {
           icon: "fa-solid fa-circle-play",
           label: "Demo",
-          href: "demos/swarm/",
+          href: "notes/2026-12-31-cooperative-encirclement.html#simulation",
         },
       ],
     },

@@ -16,6 +16,16 @@
       "pinOrder": 2
     },
     {
+      "date": "2026-12-31",
+      "title": "Cooperative Target Encirclement by Autonomous Surface Vessels",
+      "href": "notes/2026-12-31-cooperative-encirclement.html",
+      "tags": [
+        "multi-agent-systems",
+        "swarm-control",
+        "robotics"
+      ]
+    },
+    {
       "date": "2026-11-24",
       "title": "A parallel staggered Hamel field integrator for geometrically exact shell dynamics",
       "href": "notes/2026-11-24-hamel-shell-dynamics.html",
