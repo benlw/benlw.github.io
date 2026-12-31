@@ -7,6 +7,7 @@ required_files=(
   "notes/index.html"
   "notes/_template.html"
   "notes/2026-02-19-notes-index-auto-update-guide.html"
+  "notes/2026-12-31-cooperative-encirclement.html"
 )
 
 required_tokens=(
@@ -33,6 +34,12 @@ for file in "${required_files[@]}"; do
       exit 1
     fi
   done
+
+  if grep -Fq 'Content-Security-Policy' "$file" &&
+      ! grep -Eq 'style-src [^;]*https://giscus\.app/default\.css' "$file"; then
+    echo "ERROR: Giscus stylesheet is not allowed by the note CSP: $file"
+    exit 1
+  fi
 
   if grep -Fq -- "cusdis" "$file"; then
     echo "ERROR: legacy cusdis reference still present in $file"

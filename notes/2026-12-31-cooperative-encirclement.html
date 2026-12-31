@@ -7,7 +7,7 @@
     <meta name="author" content="Benliang_W" />
     <meta name="description" content="Explore how five to twelve autonomous surface vessels encircle a moving target. Set initial positions, vary the target motion, and replay the resulting formation." />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' https://giscus.app; connect-src 'self' https://api.5imcs.com; frame-src https://giscus.app; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://giscus.app/default.css; script-src 'self' https://giscus.app; connect-src 'self' https://api.5imcs.com; frame-src https://giscus.app; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'" />
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/photo/favicon-32x32.png?v=3" />
     <meta name="note-date" content="2026-12-31" />
     <meta name="note-tags" content="multi-agent-systems, swarm-control, robotics" />
@@ -95,6 +95,11 @@
         margin-top: 1.4rem;
         padding-top: 1rem;
         border-top: 1px solid #d9e3e8;
+      }
+      .comment-wrapper .giscus-frame {
+        display: block;
+        width: 100%;
+        border: 0;
       }
       .reading-map {
         margin: 0 0 0.9rem;
@@ -205,7 +210,7 @@
       <article data-reading-content>
         <h1>Cooperative Target Encirclement by Autonomous Surface Vessels</h1>
         <p class="meta"><time datetime="2026-12-31">2026-12-31</time> · <span>#multi-agent-systems</span> <span>#swarm-control</span> #robotics</p>
-        <p>We trained a cooperative encirclement policy with five autonomous surface vessels and applied it to a fleet of twelve without retraining. In simulation, the vessels approach from one side, spread around a moving target, and maintain the formation as the target changes speed and heading.</p>
+        <p>We trained a cooperative encirclement policy with five autonomous surface vessels and applied it to a fleet of twelve without retraining. Starting from random positions, the vessels form a ring around a moving target and maintain it as the target changes speed and heading.</p>
         <section id="simulation" aria-labelledby="simulation-heading">
           <h2 id="simulation-heading">Interactive simulation</h2>
           <p class="guide">Drag the vessels and target to set the scene. Select a vessel during playback to inspect its thrust.</p>
@@ -216,7 +221,7 @@
                 <option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option selected>12</option>
               </select></label>
               <label>Initial formation<select id="mode">
-                <option value="tight">Narrow arc</option><option value="turn">One-sided</option><option value="scatter">Random</option>
+                <option value="tight">Narrow arc</option><option value="turn">One-sided</option><option value="scatter" selected>Random</option>
               </select></label>
               <label>Target motion<select id="motion">
                 <option value="random">Maneuvering</option><option value="line">Straight line</option><option value="still">Stationary</option>
@@ -320,7 +325,7 @@
           <p class="caption">Each vessel steers by varying the thrust of its two propellers. There is no direct lateral thrust.</p>
         </section>
       </article>
-    <script type="application/json" id="initial-state">{"seed":73012,"mode":"tight","motion":"random","load":4,"boats":[{"id":1,"x":-37.44463323993453,"y":-58.69492022040117,"psi":1.3126053307694272},{"id":2,"x":-25.205471074295502,"y":-64.68049818836997,"psi":0.7949217251802679},{"id":3,"x":-11.440987843816238,"y":-66.40344513115353,"psi":1.597454164738491},{"id":4,"x":2.0052060892189942,"y":-67.19741286986168,"psi":1.1888825499239666},{"id":5,"x":14.598620514910845,"y":-61.595384125098214,"psi":1.3755224868976441},{"id":6,"x":24.071365647311914,"y":-50.64025980088536,"psi":2.1898686708204185},{"id":7,"x":36.608496023568875,"y":-41.626925329687985,"psi":2.928758637040838},{"id":8,"x":44.140850652290204,"y":-29.646095375795397,"psi":2.7337890440474366},{"id":9,"x":49.6461625068938,"y":-18.867325023668396,"psi":2.313595964066555},{"id":10,"x":52.40437346539828,"y":-3.9449458278118907,"psi":2.82600294779564},{"id":11,"x":52.3599470310978,"y":8.548259111400458,"psi":2.422227568897305},{"id":12,"x":49.752003405566725,"y":22.363800550370964,"psi":4.426466760731327}],"target":{"x":-12.306401543319225,"y":-0.34866590797901154,"course":0.2072560296169681}}</script>
+    <script type="application/json" id="initial-state">{"seed":73012,"mode":"scatter","motion":"random","load":4,"boats":[{"id":1,"x":-57.85107628884991,"y":-39.1135616480015,"psi":-3.1075195316332116},{"id":2,"x":-32.241995251791856,"y":-49.04062787374636,"psi":-0.3334135892257106},{"id":3,"x":27.01178796439128,"y":-40.18829572449444,"psi":-0.7943029018584049},{"id":4,"x":51.11297480828705,"y":-20.860135341449,"psi":2.2573445216315227},{"id":5,"x":53.356446036959184,"y":-8.046545726637586,"psi":1.4380350467204046},{"id":6,"x":37.1705642599817,"y":25.56596684959982,"psi":2.5447302725158725},{"id":7,"x":18.387479256057514,"y":51.8587264523306,"psi":-3.024755388951604},{"id":8,"x":3.487655487857671,"y":52.524116622511634,"psi":2.872329106162244},{"id":9,"x":-8.378563412876867,"y":55.69780206333299,"psi":-0.7203551885878996},{"id":10,"x":-25.08996688702522,"y":51.82699449237651,"psi":2.8851238330339752},{"id":11,"x":-45.91912433513242,"y":40.890565624192355,"psi":2.9370087038242474},{"id":12,"x":-65.31374480719289,"y":35.5518696388359,"psi":-2.041230843423651}],"target":{"x":-12.306401543319225,"y":-0.34866590797901154,"course":0.2072560296169681}}</script>
       <section class="related-notes" data-related-notes hidden>
         <h2>Related notes</h2>
         <p class="related-notes-mode" data-related-notes-mode></p>
@@ -349,7 +354,7 @@
     <script src="../assets/js/giscus-lazy.js" defer></script>
     <script src="note-map.js" defer></script>
     <script src="media/swarm/chart.js" defer></script>
-    <script src="media/swarm/trajectories.js" defer></script>
+    <script src="media/swarm/trajectories.js?v=2" defer></script>
     <script src="media/swarm/thrust.js" defer></script>
     <script src="media/swarm/simulation.js" defer></script>
   </body>

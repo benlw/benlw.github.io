@@ -99,10 +99,14 @@
         ctx.fillStyle='#e1f1f4';ctx.beginPath();ctx.moveTo(-5,-3);ctx.lineTo(4,-3);ctx.lineTo(6,0);ctx.lineTo(4,3);ctx.lineTo(-5,3);ctx.fill();
         line(2,-2.8,2,2.8,col,1.2);line(-7,-3.3,-7,3.3,'#b1dfd4',1.1);
         ctx.restore();
-        const a=atan2(y-Y,x-X),rr=(chosen?19:15)*size+12;
-        const shift=chosen&&editing&&cos(a+b.psi)>.68?.84:0;
         if(chosen||nearest>18){
-          const tx=x+rr*cos(a+shift),ty=y+rr*sin(a+shift);
+          const rr=(chosen?19:15)*size+12;
+          let a=atan2(y-Y,x-X);
+          // Keep the label on the nearer side of the heading handle.
+          if(chosen&&editing&&cos(a+b.psi)>cos(.9)){
+            a=-b.psi+(sin(a+b.psi)<0?-.9:.9);
+          }
+          const tx=x+rr*cos(a),ty=y+rr*sin(a);
           const number=String(b.id).padStart(2,'0');
           ctx.font=(chosen?'bold ':'')+(small?10:11)+'px Menlo,Consolas,monospace';
           ctx.textAlign='center';ctx.textBaseline='middle';

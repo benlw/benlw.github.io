@@ -30,6 +30,19 @@ test("the bundled example plays offline with only poses, outcome and sampled thr
   assert.deepEqual(Object.keys(sample).sort(), ["duration", "frames", "ok", "thrust"]);
   assert.equal(sample.frames.length, api.duration * api.rate + 1);
   assert.equal(api.initial.boats.length, 12);
+  assert.equal(api.initial.mode, "scatter");
+  assert.match(note, /<option value="scatter" selected>Random<\/option>/);
+  // The public replay rounds coordinates to 0.2 m and headings to whole degrees.
+  const first = sample.frames[0];
+  const near = (a, b) => assert.ok(Math.abs(a - b) <= 0.101, `${a} does not match ${b}`);
+  near(first[0], api.initial.target.x);
+  near(first[1], api.initial.target.y);
+  api.initial.boats.forEach(({ x, y, psi }, i) => {
+    near(first[2 + 3 * i], x);
+    near(first[3 + 3 * i], y);
+    const angle = first[4 + 3 * i] - psi * 180 / Math.PI;
+    assert.ok(Math.abs((angle + 540) % 360 - 180) <= 0.5);
+  });
   assert.equal(sample.thrust.length, api.duration * api.thrustRate + 1);
   assert.ok(sample.thrust[0].every(v => v === 0));
   assert.ok(sample.thrust.some(row => row.some(v => v < 0)));

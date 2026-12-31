@@ -2,8 +2,8 @@
 (() => {
   'use strict';
   const endpoint = 'https://api.5imcs.com/api/sim';
-  const sampleURL = new URL('example.js', document.currentScript.src);
   const initial = JSON.parse(document.getElementById('initial-state').textContent);
+  const sampleURL = new URL(`example.js?v=${initial.mode}-${initial.seed}`, document.currentScript.src);
   const sampleKey = JSON.stringify(initial);
   const cache = new Map();
   const rate = 5, thrustRate = 2, duration = 180, total = duration * rate + 1;
