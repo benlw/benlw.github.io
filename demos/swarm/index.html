@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="author" content="Benliang_W">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src https://swarm-demo-compute.vercel.app; base-uri 'none'; form-action 'none'">
+<title>无人艇协同围捕 · 交互仿真</title>
+<link rel="stylesheet" href="style.css">
+<script src="chart.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<dialog id="login" aria-labelledby="loginTitle">
+  <form id="access" autocomplete="off">
+    <h2 id="loginTitle">无人艇协同围捕</h2>
+    <p id="message" role="status"></p>
+    <input type="password" id="pass" placeholder="演示访问码" aria-label="演示访问码" autocomplete="off" required maxlength="128">
+    <button type="submit">进入演示</button>
+  </form>
+</dialog>
+
+<header><h1>无人艇协同围捕</h1><button id="logout">退出演示</button></header>
+<main>
+<section>
+<div class="sea">
+<canvas id="map" aria-label="仿真海图。也可在初始位姿栏调整无人艇和目标。"></canvas>
+<div class="hud"><span id="phase" role="status">准备场景</span><output id="time">0.0 / 180 s</output></div>
+<div class="legend"><i>▲</i> 无人艇　<b>●</b> 目标</div>
+</div>
+<div class="bar"><button id="play">开始仿真</button><button id="back">编辑初态</button>
+<select id="speed" aria-label="播放速度"><option value="1">1×</option><option value="4">4×</option><option value="8" selected>8×</option><option value="16">16×</option></select>
+<input type="range" id="seek" min="0" max="180" step="0.1" value="0" aria-label="仿真时间"></div>
+</section>
+<aside>
+<fieldset id="scene"><legend>场景</legend>
+<label>无人艇数量<select id="count"></select></label>
+<label>初始分布<select id="mode"><option value="tight">密集窄弧</option><option value="turn">单侧展开</option><option value="scatter">全周随机</option></select></label>
+<label>目标运动<select id="motion"><option value="random">随机机动</option><option value="line">匀速直线</option><option value="still">静止</option></select></label>
+<label>环境扰动<select id="load"><option value="4">4 N</option><option value="2">2 N</option><option value="0">无</option></select></label>
+<div class="pair"><button id="dice">随机初态</button><button id="all">随机数量与初态</button></div>
+</fieldset>
+<fieldset id="pose"><legend>初始位姿</legend>
+<label>调整对象<select id="who"></select></label>
+<div class="trio"><label>东向 m<input type="number" id="x" min="-200" max="200" step="0.1"></label>
+<label>北向 m<input type="number" id="y" min="-200" max="200" step="0.1"></label>
+<label>航向 °<input type="number" id="angle" step="1" min="-360" max="360"></label></div>
+</fieldset>
+<p id="hint" role="status">拖动艇或目标改变位置，拖动端点调整航向。正东为 0°，逆时针为正。</p>
+</aside>
+</main>
+<footer>开始后由服务端计算 180 秒的运动过程，浏览器接收结果并回放。</footer>
+</body></html>

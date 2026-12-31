@@ -1,0 +1,38 @@
+/* Author Benliang_W */
+:root{color-scheme:dark;--mint:#62e7c8;--border:#244354;--sub:#a6bdcc;--surface:#0c2130}
+*{box-sizing:border-box}body{background:#06141e;color:#eff7fb;margin:0 auto;max-width:1560px;padding:0 clamp(12px,3.5vw,64px);font:15px/1.55 system-ui,"PingFang SC",sans-serif}
+header,.hud,.bar,label,.pair,.trio{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{margin:clamp(18px,3.8vh,50px) 0 20px}h1{font-size:clamp(21px,2vw,32px);letter-spacing:.04em;margin:0}
+header span,footer,p,label,.legend{color:var(--sub);font-size:14px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 318px;gap:18px}
+section,aside{border:1px solid var(--border);background:var(--surface);border-radius:15px;overflow:hidden}
+section{display:flex;flex-direction:column}.sea{position:relative;flex:1;min-height:clamp(476px,67vh,880px)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.hud,.legend{position:absolute;left:18px;right:18px;pointer-events:none}.hud{top:15px}.legend{bottom:14px}
+#phase,i{color:var(--mint);font-style:normal}b{color:#ffbd63}output{font:14px Menlo,monospace}
+.bar{padding:15px;border-top:1px solid var(--border)}.bar input{flex:1;min-width:46px;accent-color:var(--mint)}
+select,button,input{background:#112e40;border:1px solid #315268;font:inherit;font-size:14px;color:inherit;border-radius:7px;padding:8px;min-height:39px}
+button{cursor:pointer;padding:8px 14px}button:hover,select:hover{border-color:var(--mint)}:focus-visible{outline:2px solid var(--mint)}
+#play{background:var(--mint);color:#00261f;border:none;font-weight:650;min-width:90px}button:disabled,fieldset:disabled{opacity:.55;cursor:default}
+aside{padding:20px 18px}fieldset{border:none;margin:0;padding:0;min-width:0}legend{padding:0;font-size:17px;font-weight:600;margin-bottom:14px}
+label{margin-bottom:10px}label select{width:55%;color:#f5fbff}.pair button{flex:auto;padding:8px 6px;color:var(--mint)}
+#pose{margin-top:22px;border-top:1px solid var(--border);padding-top:12px}#pose legend{float:left;width:100%}#pose>label{clear:both}
+.trio label{flex:1;min-width:0;display:block;font-size:13px;margin:0}.trio input{margin-top:5px;color:white;width:100%;padding:6px}
+p{margin:16px 0 0;font-size:13px;line-height:1.7}p.error{color:#ffc470}footer{font-size:13px;margin:16px 0 24px}
+@media(max-width:900px){
+main{grid-template-columns:1fr;gap:12px}.sea{min-height:clamp(340px,55vh,580px)}header span{font-size:12px}
+aside{display:grid;grid-template-columns:1fr 1fr;gap:15px}#pose{border:none;padding:0;margin:0}p{grid-column:1/-1;margin:0}
+}
+@media(max-width:620px){
+header{margin:14px 0}header span{font-size:0}header span:after{content:"交互仿真";font-size:13px}
+aside{display:block;padding:15px}.bar{gap:6px;padding:10px;flex-wrap:wrap}.bar input{flex-basis:100%;margin:0;min-height:20px}
+.bar button{flex:1;padding:7px 3px}.bar select{width:70px}#pose,p{margin-top:15px}.hud{font-size:13px}
+}
+
+#login{padding:26px;border-radius:14px;background:var(--surface);color:#eff7fb;border:1px solid var(--border);width:min(390px,90vw)}
+#login::backdrop{background:#06141eed}
+#login h2{margin:0;font-size:22px}
+#login input,#login button{display:block;width:100%;margin-top:14px}
+#login button{background:var(--mint);color:#00261f;font-weight:650}
+#login button:focus-visible{outline-offset:3px}
+#logout{font-size:13px;color:var(--sub);min-height:32px;padding:5px 14px}

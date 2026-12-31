@@ -1,5 +1,5 @@
 module.exports = {
-  editorialDate: "2026-12-27",
+  editorialDate: "2026-12-31",
 
   selectedResearch: [
     {
@@ -156,7 +156,14 @@ module.exports = {
       title:
         "Hamel-Field Multi-Agent Deep Reinforcement Learning for Flexible Swarm Encirclement.",
       summary:
-        "Within a flexible-swarm formation-control framework, this work develops deep reinforcement learning policies for cooperative encirclement of both stationary and moving targets.",
+        "Within a flexible-swarm formation-control framework, this work develops deep reinforcement learning policies for cooperative encirclement of both stationary and moving targets. The demo requires an access code.",
+      actions: [
+        {
+          icon: "fa-solid fa-circle-play",
+          label: "Demo",
+          href: "demos/swarm/",
+        },
+      ],
     },
   ],
 
