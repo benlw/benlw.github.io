@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cooperative Target Encirclement by Autonomous Surface Vessels</title>
     <meta name="author" content="Benliang_W" />
-    <meta name="description" content="Explore how five to twelve autonomous surface vessels encircle a moving target. Set initial positions, vary the target motion, and replay the resulting formation." />
+    <meta name="description" content="Explore how a policy trained with five surface vessels coordinates fleets of eight and twelve without retraining. Try the interactive encirclement simulation." />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://giscus.app/default.css; script-src 'self' https://giscus.app; connect-src 'self' https://api.5imcs.com; frame-src https://giscus.app; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'" />
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/photo/favicon-32x32.png?v=3" />
     <meta name="note-date" content="2026-12-31" />
-    <meta name="note-tags" content="multi-agent-systems, swarm-control, robotics" />
+    <meta name="note-tags" content="reinforcement-learning, swarm-control, marine-robotics" />
     <meta name="note-pinned" content="0" />
     <meta name="note-pin-order" content="" />
     <link rel="canonical" href="https://5imcs.com/notes/2026-12-31-cooperative-encirclement.html" />
@@ -210,8 +210,9 @@
       </section>
       <article data-reading-content>
         <h1>Cooperative Target Encirclement by Autonomous Surface Vessels</h1>
-        <p class="meta"><time datetime="2026-12-31">2026-12-31</time> · <span>#multi-agent-systems</span> <span>#swarm-control</span> #robotics</p>
-        <p>We trained an encirclement policy with five vessels and applied it to fleets of eight and twelve without retraining. Each fleet formed a ring around the same maneuvering target. The first three plots show the vessels’ paths relative to the target over the first 30&nbsp;s. The fourth traces the target’s motion over the full 180&nbsp;s.</p>
+        <p class="meta"><time datetime="2026-12-31">2026-12-31</time> · <span>#reinforcement-learning</span> <span>#swarm-control</span> <span>#marine-robotics</span></p>
+        <p>We trained a neural network policy using reinforcement learning to coordinate five underactuated surface vessels. Without retraining, the policy successfully coordinated larger fleets of eight and twelve vessels.</p>
+        <p>In all three simulations shown below, the vessels achieved encirclement within 20&nbsp;s and maintained formation for the remaining 160&nbsp;s despite time-varying disturbances and changes in the target’s speed and heading.</p>
         <figure class="fleet-comparison" aria-labelledby="snapshots">
           <h2 id="snapshots" class="sr-only">Fleet comparison</h2>
           <div class="fleet-plots">

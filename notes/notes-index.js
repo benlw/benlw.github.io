@@ -20,9 +20,9 @@ window.NOTES_INDEX = {
       "title": "Cooperative Target Encirclement by Autonomous Surface Vessels",
       "href": "notes/2026-12-31-cooperative-encirclement.html",
       "tags": [
-        "multi-agent-systems",
+        "reinforcement-learning",
         "swarm-control",
-        "robotics"
+        "marine-robotics"
       ]
     },
     {
