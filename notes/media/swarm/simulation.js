@@ -45,6 +45,8 @@
     recorded = -1;
     at = 0;
     chart.reset();
+    window.SwarmFeedback?.hide();
+    $('recovery').hidden = true;
     $('hint').textContent = '';
     $('seek').style.setProperty('--loaded', '0%');
     $('map').classList.remove('dragging');
@@ -68,6 +70,7 @@
     const ref = new AbortController();
     pending = ref;
     const timer = setTimeout(() => ref.abort(), 25000);
+    $('recovery').hidden = true;
     $('hint').textContent = '';
     buttons();
     try {
@@ -77,6 +80,8 @@
       reset();
       $('hint').textContent = err.name === 'AbortError' ? 'Request timed out. Please retry.' :
         err.name === 'Error' ? err.message : 'Connection interrupted. Check your connection and try again.';
+      $('retry-run').onclick = () => request(action);
+      $('recovery').hidden = false;
     } finally {
       clearTimeout(timer);
       if (pending === ref) {
@@ -208,6 +213,7 @@
     if ($('phase').textContent !== phase) {
       $('phase').textContent = phase;
       $('phase').dataset.success = at >= duration ? String(clip.ok) : '';
+      if (at >= duration && clip.complete) window.SwarmFeedback?.show(cfg, clip);
     }
   }
 
@@ -270,7 +276,13 @@
     }
   };
 
+  $('play-example').onclick = () => {
+    install(structuredClone(initial));
+    $('play').click();
+  };
   install(structuredClone(initial));
+  $('sim-view').hidden = false;
+  $('unavailable').hidden = true;
   new ResizeObserver(() => draw()).observe($('map'));
   if ('IntersectionObserver' in window && !navigator.connection?.saveData) {
     const observer = new IntersectionObserver(([entry]) => {

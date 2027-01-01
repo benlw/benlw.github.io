@@ -27,7 +27,7 @@
     },
     {
       "date": "2026-11-24",
-      "title": "A parallel staggered Hamel field integrator for geometrically exact shell dynamics",
+      "title": "A Parallel Staggered Hamel Field Integrator for Geometrically Exact Shell Dynamics",
       "href": "notes/2026-11-24-hamel-shell-dynamics.html",
       "tags": [
         "hamel-integrator",

@@ -186,7 +186,8 @@
         }
       }
     </style>
-    <link rel="stylesheet" href="media/swarm/simulation.css" />
+    <link rel="stylesheet" href="media/swarm/simulation.css?v=7" />
+    <noscript><style>.reading-map, .reading-progress { display: none; }</style></noscript>
   </head>
   <body>
     <div class="reading-progress" aria-hidden="true">
@@ -202,7 +203,7 @@
           <span data-reading-time>--</span>
           <span data-reading-progress-text>0% read</span>
         </div>
-        <details data-reading-toc-wrap>
+        <details data-reading-toc-wrap open>
           <summary>Reading map</summary>
           <ul data-reading-toc></ul>
         </details>
@@ -210,10 +211,39 @@
       <article data-reading-content>
         <h1>Cooperative Target Encirclement by Autonomous Surface Vessels</h1>
         <p class="meta"><time datetime="2026-12-31">2026-12-31</time> · <span>#multi-agent-systems</span> <span>#swarm-control</span> #robotics</p>
-        <p>We trained a cooperative encirclement policy with five autonomous surface vessels and applied it to a fleet of twelve without retraining. Starting from random positions, the vessels form a ring around a moving target and maintain it as the target changes speed and heading.</p>
-        <section id="simulation" aria-labelledby="simulation-heading">
-          <h2 id="simulation-heading">Interactive simulation</h2>
-          <p class="guide">Drag the vessels and target to set the scene. Select a vessel during playback to inspect its thrust.</p>
+        <p>We trained an encirclement policy with five vessels and applied it to fleets of eight and twelve without retraining. Each fleet formed a ring around the same maneuvering target. The first three plots show the vessels’ paths relative to the target over the first 30&nbsp;s. The fourth traces the target’s motion over the full 180&nbsp;s.</p>
+        <figure class="fleet-comparison" aria-labelledby="snapshots">
+          <h2 id="snapshots" class="sr-only">Fleet comparison</h2>
+          <div class="fleet-plots">
+            <a href="media/swarm/fleet-5.svg" target="_blank" rel="noopener" title="Enlarge the five-vessel trajectories">
+              <img src="media/swarm/fleet-5.svg" width="220" height="220" alt="Five vessels approach the reference circle from scattered positions." />
+              <span>5 vessels</span>
+            </a>
+            <a href="media/swarm/fleet-8.svg" target="_blank" rel="noopener" title="Enlarge the eight-vessel trajectories">
+              <img src="media/swarm/fleet-8.svg" width="220" height="220" alt="Eight vessels spread out to close the gap north of the target." />
+              <span>8 vessels</span>
+            </a>
+            <a href="media/swarm/fleet-12.svg" target="_blank" rel="noopener" title="Enlarge the twelve-vessel trajectories">
+              <img src="media/swarm/fleet-12.svg" width="220" height="220" alt="Twelve vessels form a nearly uniform ring around the target." />
+              <span>12 vessels</span>
+            </a>
+            <a href="media/swarm/fleet-target.svg" target="_blank" rel="noopener" title="Enlarge the target track">
+              <img src="media/swarm/fleet-target.svg" width="220" height="220" alt="The target turns south and then north before heading northwest. Markers indicate 0, 30, 90 and 180 seconds." />
+              <span>Target track</span>
+            </a>
+          </div>
+          <figcaption>
+            <span class="start-mark">Start</span>
+            <span class="vessel-mark">At 30 s</span>
+            <span class="target-mark">Target</span>
+            <span class="radius-mark">30 m radius</span>
+          </figcaption>
+        </figure>
+        <section aria-labelledby="simulation">
+          <h2 id="simulation">Interactive simulation</h2>
+          <p id="unavailable">If the interactive view does not load, see the <a href="#snapshots">fleet comparison</a> above.</p>
+          <div id="sim-view" hidden>
+          <p class="guide">Run the 12-vessel example or drag to reposition the vessels and target. Select a vessel to inspect its thrust.</p>
           <div class="swarm">
             <fieldset id="scene" disabled>
               <legend class="sr-only">Scenario</legend>
@@ -295,18 +325,18 @@
               </aside>
             </div>
             <div class="playback">
+              <input id="seek" aria-label="Simulation time in seconds" type="range" value="0" min="0" max="180" step="0.1" disabled />
               <button type="button" id="play" disabled>Run simulation</button>
               <button type="button" id="back" disabled><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2v4h4M2 6a6 6 0 1 1 0 5"/></svg><span>Reset</span></button>
               <select id="speed" aria-label="Playback speed">
                 <option value="1">1×</option><option value="4">4×</option><option value="8" selected>8×</option><option value="16">16×</option>
               </select>
-              <input id="seek" aria-label="Simulation time in seconds" type="range" value="0" min="0" max="180" step="0.1" disabled />
-            </div>
-            <div class="extras">
-              <div class="random">
+              <div class="random" role="group" aria-label="Randomize initial conditions">
                 <button type="button" id="dice" disabled><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="3"/><path d="M4 5h2m4 0h2M7 8h2m-5 3h2m4 0h2"/></svg>Randomize positions</button>
                 <button type="button" id="all" disabled><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M1 4h2c5 0 5 8 10 8h2m-3-3 3 3-3 3M1 12h2q2 0 3-2M10 6q1-2 3-2h2m-3-3 3 3-3 3"/></svg>Randomize all</button>
               </div>
+            </div>
+            <div class="extras">
               <details id="edit">
                 <summary>Edit initial conditions</summary>
                 <fieldset id="pose" disabled>
@@ -320,9 +350,41 @@
               </details>
             </div>
             <p id="hint" role="alert"></p>
-            <noscript>Enable JavaScript to run the simulation.</noscript>
+            <div id="recovery" hidden>
+              <button type="button" id="retry-run">Retry</button>
+              <button type="button" id="play-example">Play example</button>
+              <a href="#snapshots">Compare fleets</a>
+            </div>
+            <form id="feedback" hidden autocomplete="off" aria-label="Simulation feedback">
+              <div class="rating">
+                <span>Rate this run</span>
+                <button type="button" data-vote="up" aria-label="Good result" title="Good result" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path id="thumb" d="M7 10H3v11h4m0-11v11h11a2 2 0 0 0 2-1.6l1.5-8A2 2 0 0 0 19.5 9H14l.8-4A2.6 2.6 0 0 0 12.3 2H12l-5 8Z"/></svg>
+                </button>
+                <button type="button" data-vote="down" aria-label="Needs improvement" title="Needs improvement" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#thumb" transform="rotate(180 12 12)"/></svg>
+                </button>
+                <span class="rating-message" role="status"></span>
+                <button type="button" id="retry-feedback" hidden>Retry</button>
+              </div>
+              <div class="rating-note">Your feedback includes this run’s settings and outcome so we can reproduce it.</div>
+              <div id="reasons" hidden>
+                <strong>What could be improved?</strong> <span>Optional</span>
+                <div class="tags">
+                  <label><input type="checkbox" value="encirclement" />No encirclement</label>
+                  <label><input type="checkbox" value="slow" />Slow approach</label>
+                  <label><input type="checkbox" value="spacing" />Unsafe approach</label>
+                  <label><input type="checkbox" value="unstable" />Unsteady ring</label>
+                  <label><input type="checkbox" value="maneuvering" />Sharp turns</label>
+                  <label><input type="checkbox" value="other" />Other</label>
+                </div>
+                <textarea id="feedback-comment" maxlength="300" rows="2" placeholder="What did you notice? Please omit personal details." aria-label="Additional feedback"></textarea>
+                <button type="submit" disabled>Send details</button>
+              </div>
+            </form>
           </div>
           <p class="caption">Each vessel steers by varying the thrust of its two propellers. There is no direct lateral thrust.</p>
+          </div>
         </section>
       </article>
     <script type="application/json" id="initial-state">{"seed":73012,"mode":"scatter","motion":"random","load":4,"boats":[{"id":1,"x":-57.85107628884991,"y":-39.1135616480015,"psi":-3.1075195316332116},{"id":2,"x":-32.241995251791856,"y":-49.04062787374636,"psi":-0.3334135892257106},{"id":3,"x":27.01178796439128,"y":-40.18829572449444,"psi":-0.7943029018584049},{"id":4,"x":51.11297480828705,"y":-20.860135341449,"psi":2.2573445216315227},{"id":5,"x":53.356446036959184,"y":-8.046545726637586,"psi":1.4380350467204046},{"id":6,"x":37.1705642599817,"y":25.56596684959982,"psi":2.5447302725158725},{"id":7,"x":18.387479256057514,"y":51.8587264523306,"psi":-3.024755388951604},{"id":8,"x":3.487655487857671,"y":52.524116622511634,"psi":2.872329106162244},{"id":9,"x":-8.378563412876867,"y":55.69780206333299,"psi":-0.7203551885878996},{"id":10,"x":-25.08996688702522,"y":51.82699449237651,"psi":2.8851238330339752},{"id":11,"x":-45.91912433513242,"y":40.890565624192355,"psi":2.9370087038242474},{"id":12,"x":-65.31374480719289,"y":35.5518696388359,"psi":-2.041230843423651}],"target":{"x":-12.306401543319225,"y":-0.34866590797901154,"course":0.2072560296169681}}</script>
@@ -354,8 +416,9 @@
     <script src="../assets/js/giscus-lazy.js" defer></script>
     <script src="note-map.js" defer></script>
     <script src="media/swarm/chart.js?v=2" defer></script>
-    <script src="media/swarm/trajectories.js?v=3" defer></script>
+    <script src="media/swarm/trajectories.js?v=4" defer></script>
     <script src="media/swarm/thrust.js" defer></script>
-    <script src="media/swarm/simulation.js" defer></script>
+    <script src="media/swarm/simulation.js?v=4" defer></script>
+    <script src="media/swarm/feedback.js?v=1" defer></script>
   </body>
 </html>

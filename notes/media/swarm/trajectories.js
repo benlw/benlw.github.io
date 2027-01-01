@@ -36,7 +36,10 @@
     const res = await fetch(endpoint, {
       method: 'POST', credentials: 'omit', cache: 'no-store', redirect: 'error',
       referrerPolicy: 'no-referrer', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ op, input, stream: op === 'run' && 'ReadableStream' in window, thrust: op === 'run' }),
+      body: JSON.stringify({
+        op, input, stream: op === 'run' && 'ReadableStream' in window,
+        thrust: op === 'run', release: op === 'run'
+      }),
       signal
     });
     if (res.status === 429) throw Error('Too many requests. Please try again in a minute.');
@@ -87,7 +90,7 @@
       update(saved);
       return;
     }
-    const clip = { frames: [], duration, complete: false };
+    const clip = { frames: [], duration, complete: false, release: 'fleet-1' };
     const width = cfg.boats.length * 3 + 2;
     function append(batch) {
       const { frames, start, ok, thrust } = batch;
@@ -112,6 +115,7 @@
       clip.frames.push(...frames);
       clip.complete = typeof ok === 'boolean';
       clip.ok = ok;
+      if (clip.complete && batch.release) clip.release = batch.release;
       update(clip);
     }
     if (key === sampleKey) {

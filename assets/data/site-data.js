@@ -134,7 +134,7 @@ module.exports = {
   ongoingResearch: [
     {
       id: "hamel-shell-dynamics",
-      title: "A parallel staggered Hamel field integrator for geometrically exact shell dynamics.",
+      title: "A Parallel Staggered Hamel Field Integrator for Geometrically Exact Shell Dynamics.",
       summary:
         "We derive a staggered Hamel field integrator for geometrically exact shell dynamics that solves the nodal half-step velocity equations in parallel and then updates the edge strains in both material directions by exact group transport.",
       actions: [
@@ -147,7 +147,7 @@ module.exports = {
     },
     {
       id: "magneto-elastic",
-      title: "Magneto-elastic Geometrically Exact Beam Control.",
+      title: "Magneto-Elastic Geometrically Exact Beam Control.",
       summary:
         "Developing a closed-loop static control framework for magneto-elastic beam systems with geometric consistency.",
     },

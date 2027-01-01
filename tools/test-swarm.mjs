@@ -63,17 +63,33 @@ test("the bundled example plays offline with only poses, outcome and sampled thr
   let result;
   await api.run(api.initial, new AbortController().signal, clip => { result = clip; });
   assert.ok(result.complete && result.ok);
+  assert.equal(result.release, "fleet-1");
+});
+
+test("target track markers match the bundled replay at all four times", async () => {
+  const api = client(() => assert.fail("Unexpected API call"));
+  const { frames } = await api.prefetch();
+  const svg = await read("media/swarm/fleet-target.svg");
+  const markers = [...svg.matchAll(/data-time="(\d+)" cx="([\d.]+)" cy="([\d.]+)"/g)];
+  assert.deepEqual(markers.map(m => +m[1]), [0, 30, 90, 180]);
+  // All panels use 42 SVG units for 30 m. SVG y increases southward.
+  for (const [, seconds, cx, cy] of markers) {
+    const [x, y] = frames[seconds * api.rate];
+    assert.ok(Math.abs(cx - markers[0][2] - 1.4 * (x - frames[0][0])) < 0.101);
+    assert.ok(Math.abs(cy - markers[0][3] + 1.4 * (y - frames[0][1])) < 0.101);
+  }
 });
 
 test("split NDJSON, truncation, retry, cached replay and the legacy JSON response", async () => {
   const frames = Array.from({length: 901}, () => Array(17).fill(0));
   const first = JSON.stringify({ start: 0, duration: 180, frames: frames.slice(0, 21) });
-  const last = JSON.stringify({ start: 21, duration: 180, frames: frames.slice(21), ok: false });
+  const last = JSON.stringify({ start: 21, duration: 180, frames: frames.slice(21), ok: false, release: "fleet-test" });
   let calls = 0;
   const api = client(async (_url, options) => {
     calls++;
     assert.equal(options.cache, "no-store");
     assert.equal(JSON.parse(options.body).stream, true);
+    assert.equal(JSON.parse(options.body).release, true);
     if (calls > 2) return Response.json({ frames, duration: 180, ok: true });
     const bytes = new TextEncoder();
     const stream = new ReadableStream({ start(controller) {
@@ -92,6 +108,7 @@ test("split NDJSON, truncation, retry, cached replay and the legacy JSON respons
   await assert.rejects(run(cfg), /interrupted/);
   assert.deepEqual(await run(cfg), [[21, undefined], [901, false]]);
   assert.deepEqual(await run(cfg), [[901, false]]);
+  await api.run(cfg, new AbortController().signal, clip => assert.equal(clip.release, "fleet-test"));
   assert.equal(calls, 2);
   assert.deepEqual(await run({ ...cfg, seed: cfg.seed + 1 }), [[901, true]]);
   assert.equal(calls, 3);
